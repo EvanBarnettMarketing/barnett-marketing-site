@@ -654,3 +654,17 @@ $('replayIntro').onclick = () => { scrollTo(0, 0); runIntro(true); };
 if (document.documentElement.classList.contains('skip-intro')){ splash.hidden = true; document.body.classList.remove('intro'); ready(); }
 else runIntro();
 }
+
+/* ---------- websites page: homepage design gallery lightbox ---------- */
+if (document.getElementById('hlb')){
+  const dlg = document.getElementById('hlb'), dI = document.getElementById('hlbD'), mI = document.getElementById('hlbM'), cap = document.getElementById('hlbC');
+  document.querySelectorAll('.hg').forEach(a => a.addEventListener('click', e => {
+    if (typeof dlg.showModal !== 'function') return;
+    e.preventDefault();
+    dI.src = a.getAttribute('href'); dI.alt = a.querySelector('.hgb img').alt;
+    mI.src = a.dataset.m; mI.alt = 'The same homepage on a phone';
+    cap.textContent = a.querySelector('.hgc b').textContent;
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.hlx')) dlg.close(); });
+}
