@@ -614,8 +614,13 @@ function flyHome(){
     fd.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; fd.cancel(); };
     return;
   }
-  const an = sland.animate([{transform:'none'}, {transform:'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')'}], {duration:700, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'});
-  an.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; an.cancel(); };
+  const move = [{transform:'none'}, {transform:'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')'}], timing = {duration:700, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'};
+  const an = sland.animate(move, timing), dk = $('slandD');
+  // the page is light now: crossfade the white-text logo into the dark-text one while it flies to the nav
+  sland.animate([{opacity:1}, {opacity:1, offset:.35}, {opacity:0}], {duration:700, fill:'forwards'});
+  const an2 = dk ? dk.animate(move, timing) : null;
+  if (dk) dk.animate([{opacity:0}, {opacity:0, offset:.35}, {opacity:1}], {duration:700, fill:'forwards'});
+  an.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; document.getAnimations().forEach(x => { if (x.effect && (x.effect.target === sland || x.effect.target === dk)) x.cancel(); }); };
 }
 function runIntro(replaying){
   landing = false; flown = false;
