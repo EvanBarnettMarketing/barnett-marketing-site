@@ -816,3 +816,24 @@ body:not(.ready) .hm{animation-play-state:paused}
 .xcard:hover .x2a{transform:rotate(-8deg) translateY(-12px)}
 .xcard:hover .x2b{transform:rotate(6deg) translateY(-8px)}
 .xvis .xchip{z-index:3}
+
+/* back to home button on inner pages */
+.backhome{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:18px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid #E1E8F3;color:#0B1220;font:600 14px Inter;text-decoration:none;box-shadow:0 8px 20px -14px rgba(31,79,190,.5);transition:transform .2s,border-color .2s;position:relative;z-index:3}
+.backhome svg{width:16px;height:16px}
+.backhome:hover{transform:translateX(-3px);border-color:#C9D6EC}
+.prhero .backhome{margin-bottom:16px}
+.phero-copy .backhome{display:flex;width:max-content}
+/* phone menu */
+.mbtn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid #E1E8F3;background:#fff;cursor:pointer;place-items:center;align-content:center;gap:5px;padding:0;justify-self:end}
+.mbtn span{display:block;width:18px;height:2px;border-radius:2px;background:#0B1220;margin:0 auto;transition:transform .25s}
+nav.open .mbtn span:first-child{transform:translateY(3.5px) rotate(45deg)}
+nav.open .mbtn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mmenu{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:calc(100% + 8px);background:#fff;border:1px solid #E6ECF4;border-radius:22px;box-shadow:0 30px 60px -24px rgba(17,45,110,.45);padding:10px;display:flex;flex-direction:column}
+.mmenu[hidden]{display:none!important}
+.mmenu a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;color:#0B1220;text-decoration:none;font:600 16px Inter}
+.mmenu a svg{width:18px;height:18px}
+.mmenu a:hover,.mmenu a[aria-current=true]{background:#F1F5FD}
+.mmenu .mcta{justify-content:center;margin-top:6px;background:#397BFF;color:#fff}
+.mmenu .mcta:hover{background:#2F6BEA}
+@media(max-width:1000px){.mbtn{display:grid}nav .wrap{grid-template-columns:1fr auto auto;gap:10px}}
+@media(max-width:359px){nav .cta{display:none}nav .wrap{grid-template-columns:1fr auto}}

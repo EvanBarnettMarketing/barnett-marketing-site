@@ -540,7 +540,16 @@ const onScroll = () => { const h = document.documentElement.scrollHeight - inner
 addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(onScroll); }, {passive: true});
 onScroll();
 const pageName = (document.querySelector('meta[name="bm-page"]') || {}).content || 'home';
-document.querySelectorAll('nav .links a').forEach(a => a.setAttribute('aria-current', a.dataset.page === pageName));
+document.querySelectorAll('nav .links a, .mmenu a[data-page]').forEach(a => a.setAttribute('aria-current', a.dataset.page === pageName));
+/* phone menu: opens a panel with every page (Home included); closes on a link, Escape, or a tap outside */
+if ($('mbtn')){
+  const mb = $('mbtn'), mm = $('mmenu');
+  const setOpen = o => { mm.hidden = !o; mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); document.querySelector('nav').classList.toggle('open', o); };
+  mb.onclick = () => setOpen(mm.hidden);
+  mm.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden){ setOpen(false); mb.focus(); } });
+  document.addEventListener('click', e => { if (!mm.hidden && !e.target.closest('nav')) setOpen(false); });
+}
 function markInternal(){ try { sessionStorage.setItem('bm-int', '1'); } catch (e) {} }
 document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.host === location.host && !a.target) markInternal(); });
 
