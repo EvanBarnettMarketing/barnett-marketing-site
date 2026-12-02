@@ -790,3 +790,29 @@ body:not(.ready) .hm{animation-play-state:paused}
 .tabs button{color:#3B4556;border-color:#E1E8F3;background:#fff}
 .tabs button:hover{color:#0B1220;border-color:#C9D6EC}
 .tabs button[aria-selected=true]{background:#0B1220;border-color:#0B1220;color:#fff}
+
+/* filled phone screens: Instagram-style profile card at the top of each chat */
+.lprof,.dprof{display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 10px 12px;text-align:center;color:#0B1220;flex:none}
+.lprof i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px Inter;font-style:normal;margin-bottom:4px}
+.lprof b{font-size:14px}.lprof small{font-size:11px;color:#8E8E93}
+.lprof span,.dprof span{margin-top:6px;font:600 11px Inter;background:#EEF0F4;color:#0B1220;border-radius:8px;padding:5px 12px}
+.p3d .lc{min-height:0;overflow:hidden}
+.dprof{padding:18px 10px 10px;border-bottom:1px solid #EEF0F4}
+.dprof .avatar{width:64px;height:64px;font-size:22px;margin-bottom:4px}
+.dprof b{font-size:16px}.dprof small{font-size:12.5px;color:#8E8E93}
+.dprof span{font-size:12.5px}
+/* mini iPhones on the explore cards */
+.xvis .iph.mini{position:absolute;width:150px;padding:6px;animation:none;box-shadow:0 0 0 1.5px #E2E6EC,0 0 0 3px #A9B0BA,0 30px 50px -24px rgba(17,45,110,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.xvis .iph.mini::before,.xvis .iph.mini::after{width:3px}
+.xvis .iph.mini::before{left:-5px}.xvis .iph.mini::after{right:-5px}
+.iph.mini .scr2{font-size:7.4px}
+.iph.mini .hm{animation:none}
+.iph.mini .lkt{font-size:3.6em}
+.xvis .x1{left:50%;top:16px;translate:-50% 0;transform:rotate(-6deg)}
+.xvis .iph.mini.x2a,.xvis .iph.mini.x2b{width:128px}
+.xvis .x2a{left:5%;top:24px;transform:rotate(-7deg);z-index:2}
+.xvis .x2b{right:5%;top:14px;transform:rotate(6deg)}
+.xcard:hover .x1{transform:rotate(-6deg) translateY(-12px)}
+.xcard:hover .x2a{transform:rotate(-8deg) translateY(-12px)}
+.xcard:hover .x2b{transform:rotate(6deg) translateY(-8px)}
+.xvis .xchip{z-index:3}

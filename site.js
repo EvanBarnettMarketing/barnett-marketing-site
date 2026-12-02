@@ -266,6 +266,7 @@ function fresh(){
   $('phead').innerHTML = '<div class="avatar"></div><div><b></b><small></small></div>';
   const av = $('phead').querySelector('.avatar'); av.style.background = st.f.color; av.textContent = initials(st.f.gym);
   $('phead').querySelector('b').textContent = st.f.gym; $('phead').querySelector('small').textContent = fmt(d.sub);
+  if ($('dprof')){ const dp = $('dprof'), sub = fmt(d.sub); dp.innerHTML = '<div class="avatar"></div><b></b><small></small><span></span>'; const a2 = dp.querySelector('.avatar'); a2.style.background = st.f.color; a2.textContent = initials(st.f.gym); dp.querySelector('b').textContent = st.f.gym; dp.querySelector('small').textContent = sub + ' · Local business'; dp.querySelector('span').textContent = /instagram/i.test(sub) ? 'View profile' : 'Sample business'; }
   [...$('tabs').children].forEach((b, i) => b.setAttribute('aria-selected', i === di));
   renderFields(); renderStats();
 }
@@ -388,6 +389,7 @@ if ($('evis')){
   function setup(k){
     const I = IND[k], st0 = I.steps[0].toLowerCase();
     head.querySelector('i').style.background = I.color; head.querySelector('i').textContent = initialsOf(I.sample); head.querySelector('b').textContent = I.sample;
+    const lp = $('lprof'); if (lp){ lp.querySelector('i').style.background = I.color; lp.querySelector('i').textContent = initialsOf(I.sample); lp.querySelector('b').textContent = I.sample; }
     SCRIPT = [['me', I.ask], ['bot', 'Thanks for reaching out! 👋 What can we help with?'], ['chips', I.svc.slice(0, 3), 0], ['bot', 'Got it. ' + I.q2], ['chips', I.o.slice(0, 2), 1], ['bot', 'Perfect. Someone will reach out today to book your ' + st0 + '.']];
     fa.querySelector('.fs').textContent = I.svc[0] + ' · ' + I.o[1];
     fb.querySelector('b').textContent = I.steps[0] + ' booked';
@@ -402,7 +404,7 @@ if ($('evis')){
     while (visible){
       lc.classList.remove('fade'); lc.innerHTML = ''; fa.classList.remove('on'); fb.classList.remove('on');
       setup(ORDER[oi++ % ORDER.length]);
-      await turn();
+      if (spin % 360 !== 0) await turn();
       for (const s of SCRIPT){
         if (s[0] === 'bot'){ const t = bubble('bot typing', ''); t.innerHTML = '<i></i><i></i><i></i>'; await sleep(900); t.remove(); bubble('bot', s[1]); }
         else if (s[0] === 'me'){ bubble('me', s[1]); }
@@ -411,7 +413,7 @@ if ($('evis')){
       }
       fa.classList.add('on'); await sleep(900); fb.classList.add('on');
       await sleep(3400); lc.classList.add('fade'); fa.classList.remove('on'); fb.classList.remove('on'); await sleep(400);
-      await turn(); await sleep(900);
+      spin += 360; flip.style.setProperty('--spin', spin + 'deg'); await sleep(1450);
     }
     running = false;
   }
