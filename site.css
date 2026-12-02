@@ -837,3 +837,9 @@ nav.open .mbtn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .mmenu .mcta:hover{background:#2F6BEA}
 @media(max-width:1000px){.mbtn{display:grid}nav .wrap{grid-template-columns:1fr auto auto;gap:10px}}
 @media(max-width:359px){nav .cta{display:none}nav .wrap{grid-template-columns:1fr auto}}
+
+/* home phone chat: fills from the top and scrolls as messages arrive */
+.p3d .lc{justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding-top:12px}
+.p3d .lc::-webkit-scrollbar{display:none}
+.p3d .lb{animation-duration:.3s}
+@media(max-width:600px){.evis .f3{width:200px;padding:8px 10px;grid-template-columns:28px minmax(0,1fr);gap:8px}.evis .f3 .ic{width:28px;height:28px}.evis .f3 b{font-size:12px}.evis .f3 span{font-size:10.5px}.evis .f3.a{left:-24%;bottom:4%}.evis .f3.b{right:-26%;top:3%}}

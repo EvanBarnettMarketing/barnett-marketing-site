@@ -381,7 +381,7 @@ bindTilt(document);
 /* ---------- 3D phone: a chat plays on its own, the phone turns with scroll and mouse ---------- */
 if ($('evis')){
   const ev = $('evis'), p3 = $('p3d'), flip = $('p3flip'), lc = $('loopChat'), fa = $('f3a'), fb = $('f3b');
-  let spin = 180;
+  let spin = 0;
   const turn = async () => { spin += 180; flip.style.setProperty('--spin', spin + 'deg'); await sleep(1450); };
   const ORDER = ['home', 'salon', 'restaurant', 'auto', 'dental', 'gym', 'hvac', 'realestate', 'pet', 'cleaning'];
   let oi = 0, SCRIPT = [];
@@ -390,13 +390,17 @@ if ($('evis')){
     const I = IND[k], st0 = I.steps[0].toLowerCase();
     head.querySelector('i').style.background = I.color; head.querySelector('i').textContent = initialsOf(I.sample); head.querySelector('b').textContent = I.sample;
     const lp = $('lprof'); if (lp){ lp.querySelector('i').style.background = I.color; lp.querySelector('i').textContent = initialsOf(I.sample); lp.querySelector('b').textContent = I.sample; }
-    SCRIPT = [['me', I.ask], ['bot', 'Thanks for reaching out! 👋 What can we help with?'], ['chips', I.svc.slice(0, 3), 0], ['bot', 'Got it. ' + I.q2], ['chips', I.o.slice(0, 2), 1], ['bot', 'Perfect. Someone will reach out today to book your ' + st0 + '.']];
+    SCRIPT = [['me', I.ask], ['bot', 'Hi! Thanks for reaching out 👋 What can we help with?'], ['chips', I.svc.slice(0, 3), 0], ['bot', 'Got it. ' + I.q2], ['chips', I.o.slice(0, 2), 1, 'lead'],
+      ['bot', 'Perfect. Want to pick a time for your ' + st0 + '?'], ['chips', ['Thu 4:30 PM', 'Fri 10:00 AM'], 0], ['bot', "You're booked ✓ Thu 4:30 PM. We'll text you a reminder the day before.", 'booked'],
+      ['me', 'Perfect, thank you!'], ['bot', 'Anytime! Just reply here if anything changes.']];
     fa.querySelector('.fs').textContent = I.svc[0] + ' · ' + I.o[1];
     fb.querySelector('b').textContent = I.steps[0] + ' booked';
   }
   setup(ORDER[0]);
-  const bubble = (k, txt) => { const b = el('div', 'lb ' + k, txt); lc.appendChild(b); return b; };
-  const chips = (list, sel) => { const c = el('div', 'lch'); list.forEach((x, i) => c.appendChild(el('span', i === sel ? 'sel' : null, x))); lc.appendChild(c); };
+  // new messages land at the bottom and the chat scrolls, like a real one
+  const keep = () => lc.scrollTo({top: lc.scrollHeight, behavior: reduce ? 'auto' : 'smooth'});
+  const bubble = (k, txt) => { const b = el('div', 'lb ' + k, txt); lc.appendChild(b); keep(); return b; };
+  const chips = (list, sel) => { const c = el('div', 'lch'); list.forEach((x, i) => c.appendChild(el('span', i === sel ? 'sel' : null, x))); lc.appendChild(c); keep(); };
   const renderAll = () => { lc.innerHTML = ''; SCRIPT.forEach(s => s[0] === 'chips' ? chips(s[1], s[2]) : bubble(s[0], s[1])); fa.classList.add('on'); fb.classList.add('on'); };
   let visible = false, running = false;
   async function loop(){
@@ -406,21 +410,20 @@ if ($('evis')){
       setup(ORDER[oi++ % ORDER.length]);
       if (spin % 360 !== 0) await turn();
       for (const s of SCRIPT){
-        if (s[0] === 'bot'){ const t = bubble('bot typing', ''); t.innerHTML = '<i></i><i></i><i></i>'; await sleep(900); t.remove(); bubble('bot', s[1]); }
+        if (s[0] === 'bot'){ const t = bubble('bot typing', ''); t.innerHTML = '<i></i><i></i><i></i>'; await sleep(450); t.remove(); bubble('bot', s[1]); if (s[2] === 'booked') fb.classList.add('on'); }
         else if (s[0] === 'me'){ bubble('me', s[1]); }
-        else chips(s[1], s[2]);
-        await sleep(s[0] === 'chips' ? 700 : 900);
+        else { chips(s[1], s[2]); if (s[3] === 'lead') fa.classList.add('on'); }
+        await sleep(s[0] === 'chips' ? 420 : s[0] === 'me' ? 450 : 600);
       }
-      fa.classList.add('on'); await sleep(900); fb.classList.add('on');
-      await sleep(3400); lc.classList.add('fade'); fa.classList.remove('on'); fb.classList.remove('on'); await sleep(400);
-      spin += 360; flip.style.setProperty('--spin', spin + 'deg'); await sleep(1450);
+      await sleep(2600); lc.classList.add('fade'); fa.classList.remove('on'); fb.classList.remove('on'); await sleep(400);
+      if (!reduce){ spin += 360; flip.style.setProperty('--spin', spin + 'deg'); await sleep(1300); }
     }
     running = false;
   }
-  if (reduce){ spin = 0; flip.style.setProperty('--spin', '0deg'); renderAll(); }
-  else {
-    flip.style.setProperty('--spin', '180deg');
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) loop(); }, {threshold: .25}).observe(ev);
+  // the chat plays for everyone (with Reduce Motion: no spinning or tilting, messages just appear)
+  flip.style.setProperty('--spin', '0deg');
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) loop(); }, {threshold: .2}).observe(ev);
+  if (!reduce){
     ev.addEventListener('pointermove', e => { const r = ev.getBoundingClientRect(); p3.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 30).toFixed(2) + 'deg'); p3.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 18).toFixed(2) + 'deg'); });
     ev.addEventListener('pointerleave', () => { p3.style.setProperty('--ry', '0deg'); p3.style.setProperty('--rx', '0deg'); });
     let tk = false;
