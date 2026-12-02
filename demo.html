@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live demo · Barnett Marketing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Try the follow-up yourself: Instagram, website form, Google reviews and AI receptionist demos for 15 kinds of local business.">
+<meta name="bm-page" content="demo">
+<link rel="icon" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="splash boot" id="splash" aria-hidden="true">
+  <div class="sbox"><div class="gring"></div><img class="ianim" id="introVid" alt="" aria-hidden="true"><img class="sland" id="sland" src="logo-lockup.png" alt=""><div class="sheen"></div></div>
+</div>
+<script>(function(){var internal=false,d=document;try{var n=performance.getEntriesByType('navigation')[0];var reload=n&&n.type==='reload';var flag=sessionStorage.getItem('bm-int')==='1';sessionStorage.removeItem('bm-int');internal=!reload&&flag;}catch(e){}var s=d.getElementById('splash');if(internal){d.documentElement.classList.add('skip-intro');s.hidden=true;return;}var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce){var i=d.getElementById('introVid');i.onload=function(){window.__introAt=performance.now();};i.src='logo-intro.webp';}})();</script>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="home" href="./" aria-label="Barnett Marketing home"><img id="navlogo" src="logo-lockup.png" alt="Barnett Marketing"></a>
+  <div class="links"><a href="services.html" data-page="services">Services</a><a href="websites.html" data-page="websites">Websites</a><a href="demo.html" data-page="demo">Demo</a><a href="industries.html" data-page="industries">Who it's for</a><a href="pricing.html" data-page="pricing">Pricing</a><a href="about.html" data-page="about">About</a></div>
+  <a class="cta" href="https://www.instagram.com/barnettmarketing.ca/">Book a call</a>
+</div></nav>
+
+<header class="phero band dark" id="top">
+  <div class="horizon" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap phero-copy">
+    <span class="chipeye rise">Live demo</span>
+    <h1 class="rise">Try it yourself.</h1>
+    <p class="lead rise">You're the customer. Pick a business type, add your business name if you like, then type, tap and book. The owner's side updates live. Every name and number is sample data.</p>
+  </div>
+  <div class="part rise r2" aria-hidden="true"><div class="pc msg me" style="--x:150px;--y:30px;--z:60px">Hi! Do you do free estimates?</div><div class="pc msg bot" style="--x:20px;--y:120px;--z:20px;--d:1s">Thanks for reaching out! 👋 What can we help with?</div><div class="pc" style="--x:130px;--y:240px;--z:140px;--d:2s"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>New lead: Jordan T.</b><span>Instagram · Free estimate</span></div></div></div>
+</header>
+
+<section class="band demos dark" id="demos"><div class="wrap">
+    <div class="persona" id="persona" hidden></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="stage reveal" id="stage">
+    <div class="phone" id="phone"><span class="ply" style="--z:1"></span><span class="ply" style="--z:2"></span><span class="ply" style="--z:3"></span><span class="ply" style="--z:4"></span><span class="ply" style="--z:5"></span><span class="ply" style="--z:6"></span><span class="ply" style="--z:7"></span><span class="ply" style="--z:8"></span><span class="ply" style="--z:9"></span><span class="ply" style="--z:10"></span><div class="phead" id="phead"></div><div class="chat" id="chat" aria-live="polite"></div><div class="composer" id="comp"></div></div>
+    <div class="owner spot" id="owner">
+      <div class="ohead"><span>Owner view</span><span class="live">Live</span></div>
+      <div class="ocard"><div class="och"><div class="avatar" id="oav" style="background:#2C3950">?</div><div><b id="ocname">New contact</b><small id="ocsrc"></small></div></div><dl class="rows" id="ofields"></dl></div>
+      <div class="stats" id="ostats" hidden></div>
+      <div class="oacts" id="oacts"></div>
+      <div class="alerts" id="oalerts"></div>
+      <p class="onote" id="onote"></p>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="back"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo last answer</button>
+    <button type="button" id="restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7 7 0 0 0 12.4 2M18.5 9A7 7 0 0 0 6.1 7"/></svg>Restart</button>
+    <span id="count"></span>
+  </div>
+  <p class="hint" id="hint"></p>
+</div></section>
+
+<section class="band closing dark"><div class="wrap">
+  <span class="eyebrow">Get started</span>
+  <h2>See it with your business name on it</h2>
+  <p class="lead">Build a demo with your business name, or send a message and I'll walk you through it.</p>
+  <div class="acts"><a class="tour" href="demo.html">Try the demo<span class="circ"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><a class="btn g" href="https://www.instagram.com/barnettmarketing.ca/">DM @barnettmarketing.ca</a></div>
+</div></section>
+
+<footer class="band foot dark"><div class="wrap fgrid">
+  <div><img src="logo-lockup.png" alt="Barnett Marketing"><p>Smarter Marketing. Stronger Growth.</p><p>Niagara, Ontario</p></div>
+  <div><b>Services</b><a href="websites.html">Website design</a><a href="services.html">Instagram DM intake</a><a href="services.html">Website form follow-up</a><a href="services.html">Booking and reminders</a><a href="services.html#more">Reviews, phone and social</a></div>
+  <div><b>Company</b><a href="industries.html">Who it's for</a><a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="pricing.html#faq">FAQ</a></div>
+  <div><b>Contact</b><a href="https://www.instagram.com/barnettmarketing.ca/">Instagram @barnettmarketing.ca</a><a href="demo.html">Try the demo</a><button type="button" id="replayIntro">Replay logo intro</button></div>
+</div><div class="wrap fbase"><span>© 2026 Barnett Marketing</span><span>All demos and alerts on this page use sample data.</span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
