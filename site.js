@@ -609,6 +609,11 @@ function flyHome(){
   if (flown) return; flown = true;
   const a = sland.getBoundingClientRect(), b = navlogo.getBoundingClientRect();
   splash.classList.add('out'); ready();
+  if (reduce){ // Reduce Motion: no fly-across, just a short fade into the page
+    const fd = splash.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease', fill: 'forwards'});
+    fd.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; fd.cancel(); };
+    return;
+  }
   const an = sland.animate([{transform:'none'}, {transform:'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')'}], {duration:700, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'});
   an.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; an.cancel(); };
 }
@@ -626,12 +631,7 @@ function runIntro(replaying){
   setTimeout(() => { if (me === introRun && !landing) land(); }, 7000);
 }
 let introRun = 0;
-function stillIntro(){
-  splash.classList.remove('boot', 'out'); splash.classList.add('lit'); splash.hidden = false;
-  document.body.classList.add('intro');
-  setTimeout(() => { splash.hidden = true; document.body.classList.remove('intro'); ready(); }, 1100);
-}
-$('replayIntro').onclick = () => { scrollTo(0, 0); if (reduce) stillIntro(); else runIntro(true); };
+$('replayIntro').onclick = () => { scrollTo(0, 0); runIntro(true); };
 if (document.documentElement.classList.contains('skip-intro')){ splash.hidden = true; document.body.classList.remove('intro'); ready(); }
-else if (reduce) stillIntro(); else runIntro();
+else runIntro();
 }
