@@ -1,5 +1,6 @@
 // Home page: work coverflow + phone-in-hand app screen.
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Evan (Dec 3): animations play for every visitor, including phones with Reduce Motion turned on
+const reduce = false;
 
 /* ---------- work coverflow ---------- */
 const stage = document.getElementById('cfstage');

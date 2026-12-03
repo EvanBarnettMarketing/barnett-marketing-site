@@ -1,6 +1,7 @@
 {
 const $ = id => document.getElementById(id);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Evan (Dec 3): animations play for every visitor, including phones with Reduce Motion turned on
+const reduce = false;
 const fine = matchMedia('(pointer: fine)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

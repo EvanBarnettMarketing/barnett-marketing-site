@@ -1,70 +1,70 @@
-// Home hero: photo + live 3D logo + hiker cut-out, with an opening animation, pointer and scroll depth.
-// Falls back to a pre-rendered logo image when WebGL is unavailable or the visitor prefers reduced motion.
+// Home hero (vector version): SVG mountain scene + live 3D logo between the far ranges and the summit.
+// Everything is drawn as vectors or rendered live at the screen's full resolution, so it stays sharp.
+// Animations play for every visitor (Evan's call, Dec 3).
+import { LOGO } from './logo-path.js';
+
 const hero = document.getElementById('top');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PX = 1150, PY = 720;   // summit of the foreground peak, in scene units (scene is 1000 units tall)
 
-if (hero && hero.classList.contains('hero3')){
-  const scene = document.getElementById('h3scene'), par = document.getElementById('h3par'), bg = document.getElementById('h3bg');
+if (hero && hero.classList.contains('hero4')){
+  const back = document.getElementById('h4back'), front = document.getElementById('h4front');
   const box = document.getElementById('h3logo'), canvas = document.getElementById('h3gl'), copy = document.getElementById('h3copy');
-  let gl = null, visible = true;
+  const layers = [['.h4m1', 5, .03], ['.h4m2', 9, .06], ['.h4m3', 14, .1], ['.h4m4', 20, .15], ['.h4pk', 28, .2], ['.h4hiker', 28, .2]]
+    .map(([s, p, y]) => [hero.querySelectorAll(s), p, y]);
+  let gl = null, visible = true, k = 1;
 
-  // keep the photo, logo and hiker locked together: size the scene like object-fit: cover,
-  // but choose the crop so the hiker stays in view on narrow screens
+  // vector stand-in for the 3D logo (shown until WebGL is ready, and if it is not available)
+  const d = LOGO.map(f => { let s = 'M' + f[0] + ' ' + f[1]; for (let i = 2; i < f.length; i += 2) s += 'L' + f[i] + ' ' + f[i + 1]; return s + 'Z'; }).join('');
+  const depth = Array.from({length: 12}, (_, i) => `<path d="${d}" fill="${i < 6 ? '#3B22A8' : '#2A1880'}" transform="translate(${(12 - i) * .9} ${(12 - i) * .55})"/>`).join('');
+  document.getElementById('h4vlogo').innerHTML = `<svg viewBox="-10 -10 300 213" aria-hidden="true"><defs><linearGradient id="h4lg" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#3D66FF"/><stop offset=".5" stop-color="#7650FF"/><stop offset="1" stop-color="#C064FF"/></linearGradient><linearGradient id="h4lh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${depth}<path d="${d}" fill="url(#h4lg)"/><path d="${d}" fill="url(#h4lh)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg>`;
+
+  // frame the scene so the summit sits where it should on any screen shape, and put the logo above it
   function layout(){
     const W = hero.clientWidth, H = hero.clientHeight, mob = W < 760;
-    let sw, sh, left, top;
-    if (!mob){ sw = Math.max(W, H * 1.5); sh = sw / 1.5; left = (W - sw) * .7; top = (H - sh) * .42; }
-    else { sh = Math.max(H * .64, 430); sw = sh * 1.5; left = Math.min(0, Math.max(W - sw, W * .6 - sw * .754)); top = H - sh + Math.min(40, H * .05); }
-    Object.assign(scene.style, {width: sw + 'px', height: sh + 'px', left: left + 'px', top: top + 'px'});
+    const vbw = 1000 * W / H, x0 = PX - (mob ? .6 : .72) * vbw;
+    k = H / 1000;
+    const lw = mob ? Math.min(.66 * vbw, 330) : Math.min(600, .42 * vbw), lh = lw / 1.445, cy = PY - .36 * lh;
+    // on narrow screens the text sits on top: push the scene down so the logo starts below the buttons
+    const textEnd = mob ? (copy.offsetTop + copy.offsetHeight) / k + 14 : 0;
+    const ys = mob ? Math.max(0, Math.min(250, textEnd - (cy - lh / 2))) : 0;
+    [back, front].forEach(s => s.setAttribute('viewBox', `${x0} ${-ys} ${vbw} 1000`));
+    Object.assign(box.style, {left: ((PX - x0) - lw / 2) * k + 'px', top: (cy - lh / 2 + ys) * k + 'px', width: lw * k + 'px', height: lh * k + 'px'});
+    const hk = hero.querySelector('.hk'); if (hk) hk.setAttribute('transform', `translate(${PX + 12} ${PY}) scale(${mob ? .62 : 1})`);
     if (gl) gl.resize();
   }
   layout();
   new ResizeObserver(layout).observe(hero);
 
   const go = () => { hero.classList.remove('pre'); hero.classList.add('go'); };
-  const replay = () => { hero.classList.remove('go'); hero.classList.add('pre'); void hero.offsetWidth; requestAnimationFrame(() => { go(); if (gl) gl.intro(2100); }); };
-  document.addEventListener('bm:replay', replay);
+  document.addEventListener('bm:replay', () => { hero.classList.remove('go'); hero.classList.add('pre'); void hero.offsetWidth; requestAnimationFrame(() => { go(); if (gl) gl.intro(2100); }); });
 
-  // start once the photo is ready (or after a short wait), so the first frame is never empty
-  const ready = Promise.race([bg.decode ? bg.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 1400))]);
-
-  async function boot(){
-    if (!reduce){
-      try {
-        const {createLogo3D} = await import('./logo3d.js');
-        gl = createLogo3D(canvas, {fill: .8, maxDpr: Math.min(window.devicePixelRatio || 1, 1.6)});
-        layout();
-        gl.renderAt(0);                      // compile shaders before the show starts
-        box.classList.add('gl');
-      } catch (e){ gl = null; box.classList.remove('gl'); }
-    }
-    await ready;
+  (async () => {
+    try {
+      const {createLogo3D} = await import('./logo3d.js');
+      gl = createLogo3D(canvas, {fill: .8, maxDpr: Math.min(window.devicePixelRatio || 1, 2.5)});
+      layout(); gl.renderAt(0); box.classList.add('gl');
+    } catch (e){ gl = null; box.classList.remove('gl'); }
     requestAnimationFrame(() => { go(); if (gl){ gl.intro(2100); gl.start(); } });
-  }
-  boot();
+  })();
 
-  // pause the WebGL loop when the hero is off screen or the tab is hidden
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (!gl) return; if (visible && !document.hidden) gl.start(); else gl.stop(); }, {threshold: .02}).observe(hero);
   document.addEventListener('visibilitychange', () => { if (!gl) return; if (document.hidden) gl.stop(); else if (visible) gl.start(); });
 
-  if (!reduce){
-    // depth: the logo shifts against the photo with the pointer and on scroll
-    let mx = 0, my = 0, sx = 0, sy = 0, raf = 0;
-    const fine = matchMedia('(pointer: fine)').matches;
-    if (fine) hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; if (gl) gl.setPointer(mx, my); tick(); });
-    hero.addEventListener('pointerleave', () => { mx = my = 0; if (gl) gl.setPointer(0, 0); tick(); });
-    addEventListener('scroll', tick, {passive: true});
-    function tick(){ if (!raf) raf = requestAnimationFrame(step); }
-    function step(){
-      raf = 0; sx += (mx - sx) * .12; sy += (my - sy) * .12;
-      const y = Math.min(scrollY, hero.clientHeight);
-      // the photo and hiker move together; the logo floats a little on its own between them
-      par.style.transform = `translate3d(${-sx * 12}px, ${y * .2 - sy * 8}px, 0) scale(1.04)`;
-      box.style.transform = `translate3d(${sx * 10}px, ${-y * .07 + sy * 6}px, 0)`;
-      copy.style.setProperty('--sy', (y * .3) + 'px');
-      copy.style.opacity = String(Math.max(0, 1 - y / (hero.clientHeight * .55)));
-      if (Math.abs(mx - sx) > .002 || Math.abs(my - sy) > .002) tick();
-    }
+  // depth: near layers move more than far ones with the pointer, the tilt of the phone, and on scroll
+  let mx = 0, my = 0, sx = 0, sy = 0, raf = 0;
+  const tick = () => { if (!raf) raf = requestAnimationFrame(step); };
+  hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; if (gl) gl.setPointer(mx, my); tick(); });
+  hero.addEventListener('pointerleave', () => { mx = my = 0; if (gl) gl.setPointer(0, 0); tick(); });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; mx = Math.max(-.5, Math.min(.5, e.gamma / 50)); my = Math.max(-.5, Math.min(.5, (e.beta - 45) / 60)); if (gl) gl.setPointer(mx, my); tick(); });
+  addEventListener('scroll', tick, {passive: true});
+  function step(){
+    raf = 0; sx += (mx - sx) * .1; sy += (my - sy) * .1;
+    const y = Math.min(scrollY, hero.clientHeight);
+    layers.forEach(([els, p, f]) => els.forEach(el => { el.style.translate = `${(-sx * p).toFixed(2)}px ${(-sy * p * .5 + y * f / k).toFixed(2)}px`; }));
+    box.style.translate = `${(-sx * 22).toFixed(2)}px ${(-sy * 12 + y * .12).toFixed(2)}px`;
+    copy.style.setProperty('--sy', (y * .3) + 'px');
+    copy.style.opacity = String(Math.max(0, 1 - y / (hero.clientHeight * .55)));
+    if (Math.abs(mx - sx) > .002 || Math.abs(my - sy) > .002) tick();
   }
 }
 
