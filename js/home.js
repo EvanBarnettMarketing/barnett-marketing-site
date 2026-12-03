@@ -2,47 +2,52 @@
 // Evan (Dec 3): animations play for every visitor, including phones with Reduce Motion turned on
 const reduce = false;
 
-/* ---------- work coverflow ---------- */
+/* ---------- work coverflow: 3D fan, hover lift and tilt, tap to pop up ---------- */
 const stage = document.getElementById('cfstage');
 if (stage){
   const all = [...stage.querySelectorAll('.cf')], pills = [...document.querySelectorAll('.wfil [data-f]')], live = document.getElementById('cflive');
-  let list = all.slice(), at = 2, timer = 0, paused = false, seen = false, hold = 0;
-  const W = () => stage.clientWidth;
+  let list = all.slice(), at = 2, paused = false, seen = false, hold = 0;
   function place(){
-    const w = W(), mob = w < 640, step1 = mob ? .58 : .66, step2 = mob ? 1.02 : 1.16, step3 = mob ? 1.36 : 1.56;
-    all.forEach(el => { if (!list.includes(el)){ el.classList.add('out'); el.classList.remove('on'); el.style.zIndex = 0; el.setAttribute('aria-hidden', 'true'); el.querySelector('.cfi').tabIndex = -1; } });
+    const w = stage.clientWidth, mob = w < 640;
+    const X = mob ? [0, 58, 98, 128] : [0, 66, 118, 160], S = [1, .84, .7, .6], R = mob ? [0, 16, 24, 28] : [0, 20, 30, 34], Z = [0, -120, -240, -330];
+    all.forEach(el => { if (!list.includes(el)){ el.classList.add('out'); el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); el.querySelector('.cfi').tabIndex = -1; } });
     list.forEach((el, i) => {
       let o = i - at; const n = list.length;
-      if (o > n / 2) o -= n; if (o < -n / 2) o += n;            // wrap around so cards stay balanced on both sides
-      const a = Math.abs(o), s = Math.sign(o);
-      const x = a === 0 ? 0 : s * (a === 1 ? step1 : a === 2 ? step2 : step3) * 100;
-      const sc = [1, .84, .7, .58][Math.min(a, 3)];
-      el.classList.remove('out'); el.classList.toggle('on', a === 0); el.classList.toggle('far', a >= 3);
-      el.style.transform = `translate(-50%, -50%) translateX(${x}%) scale(${sc})`;
-      el.style.zIndex = 10 - a; el.style.setProperty('--dim', a === 0 ? 0 : a === 1 ? .12 : .28);
-      el.setAttribute('aria-hidden', a === 0 ? 'false' : 'true'); el.querySelector('.cfi').tabIndex = a === 0 ? 0 : -1;
+      if (o > n / 2) o -= n; if (o < -n / 2) o += n;            // wrap so the fan stays balanced
+      const a = Math.min(Math.abs(o), 3), s = Math.sign(o);
+      el.classList.remove('out'); el.classList.toggle('on', a === 0); el.classList.toggle('far', Math.abs(o) >= 3);
+      el.style.setProperty('--x', s * X[a] + '%'); el.style.setProperty('--s', S[a]); el.style.setProperty('--ry', (-s * R[a]) + 'deg'); el.style.setProperty('--z', Z[a] + 'px');
+      el.style.zIndex = 10 - a; el.setAttribute('aria-hidden', a === 0 ? 'false' : 'true'); el.querySelector('.cfi').tabIndex = a === 0 ? 0 : -1;
     });
-    const cur = list[at]; if (cur && live) live.textContent = (at + 1) + ' of ' + list.length + ': ' + cur.querySelector('b').textContent;
+    const cur = list[at]; if (cur && live) live.textContent = (at + 1) + ' of ' + list.length + ': ' + cur.querySelector('.cfi').getAttribute('aria-label');
   }
   const go = d => { if (!list.length) return; at = (at + d + list.length) % list.length; place(); };
   const nudge = () => { hold = Date.now() + 9000; };
   document.getElementById('cfprev').onclick = () => { nudge(); go(-1); };
   document.getElementById('cfnext').onclick = () => { nudge(); go(1); };
-  // clicking a side card brings it to the centre instead of opening it
+  // a side card comes to the centre first; the centre card pops up (handled by the shared player)
   stage.addEventListener('click', e => { const c = e.target.closest('.cf'); if (c && !c.classList.contains('on')){ e.preventDefault(); e.stopPropagation(); nudge(); at = list.indexOf(c); place(); } }, true);
   stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft'){ nudge(); go(-1); } if (e.key === 'ArrowRight'){ nudge(); go(1); } });
+  // hover: the card lifts towards you and tilts after the pointer
+  all.forEach(el => {
+    const card = el.querySelector('.cfi');
+    card.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = card.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty('--tx', (py * -10).toFixed(2) + 'deg'); el.style.setProperty('--ty', (px * 12).toFixed(2) + 'deg'); el.style.setProperty('--gx', (px * 100 + 50) + '%'); el.style.setProperty('--gy', (py * 100 + 50) + '%'); el.classList.add('hov'); });
+    card.addEventListener('pointerleave', () => { el.classList.remove('hov'); el.style.setProperty('--tx', '0deg'); el.style.setProperty('--ty', '0deg'); });
+  });
   // swipe
   let sx = null;
   stage.addEventListener('pointerdown', e => { sx = e.clientX; });
   stage.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40){ nudge(); go(dx < 0 ? 1 : -1); } });
   pills.forEach(b => b.onclick = () => {
     pills.forEach(x => x.setAttribute('aria-pressed', x === b)); const f = b.dataset.f;
-    list = all.filter(el => el.dataset.tags.split(' ').includes(f)); at = Math.min(Math.floor((list.length - 1) / 2), list.length - 1); nudge(); place();
+    list = all.filter(el => el.dataset.tags.split(' ').includes(f)); at = Math.floor((list.length - 1) / 2); nudge(); place();
   });
   stage.addEventListener('pointerenter', () => paused = true); stage.addEventListener('pointerleave', () => paused = false);
   stage.addEventListener('focusin', () => paused = true); stage.addEventListener('focusout', () => paused = false);
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; }, {threshold: .3}).observe(stage);
-  if (!reduce) timer = setInterval(() => { if (seen && !paused && !document.hidden && Date.now() > hold && list.length > 1) go(1); }, 4200);
+  // the fan deals itself out the first time it comes into view, then turns every few seconds
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && !stage.classList.contains('dealt')) stage.classList.add('dealt'); }, {threshold: .3}).observe(stage);
+  setInterval(() => { if (seen && !paused && !document.hidden && Date.now() > hold && list.length > 1) go(1); }, 4200);
   place(); requestAnimationFrame(() => stage.classList.add('ready'));
   addEventListener('resize', place);
 }

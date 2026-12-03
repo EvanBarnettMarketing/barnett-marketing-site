@@ -28,7 +28,12 @@ if (hero && hero.classList.contains('hero4')){
     const textEnd = mob ? (copy.offsetTop + copy.offsetHeight) / k + 14 : 0;
     const ys = mob ? Math.max(0, Math.min(250, textEnd - (cy - lh / 2))) : 0;
     [back, front].forEach(s => s.setAttribute('viewBox', `${x0} ${-ys} ${vbw} 1000`));
-    Object.assign(box.style, {left: ((PX - x0) - lw / 2) * k + 'px', top: (cy - lh / 2 + ys) * k + 'px', width: lw * k + 'px', height: lh * k + 'px'});
+    // the box is drawn large (for the opening, when the logo starts big in the middle of the screen) and scaled down to its spot
+    const fw = lw * k, fh = lh * k, fx = (PX - x0) * k, fy = (cy + ys) * k;
+    const big = Math.max(1, (mob ? .86 * W : Math.min(.6 * W, 760)) / fw), bw = fw * big, bh = fh * big;
+    Object.assign(box.style, {left: fx - bw / 2 + 'px', top: fy - bh / 2 + 'px', width: bw + 'px', height: bh + 'px'});
+    box.style.setProperty('--fs', (1 / big).toFixed(4));
+    box.style.setProperty('--cx', (W / 2 - fx).toFixed(1) + 'px'); box.style.setProperty('--cy', (H * (mob ? .4 : .46) - fy).toFixed(1) + 'px');
     const hk = hero.querySelector('.hk'); if (hk) hk.setAttribute('transform', `translate(${PX + 12} ${PY}) scale(${mob ? .62 : 1})`);
     if (gl) gl.resize();
   }
@@ -36,7 +41,7 @@ if (hero && hero.classList.contains('hero4')){
   new ResizeObserver(layout).observe(hero);
 
   const go = () => { hero.classList.remove('pre'); hero.classList.add('go'); };
-  document.addEventListener('bm:replay', () => { hero.classList.remove('go'); hero.classList.add('pre'); void hero.offsetWidth; requestAnimationFrame(() => { go(); if (gl) gl.intro(2100); }); });
+  document.addEventListener('bm:replay', () => { hero.classList.remove('go'); hero.classList.add('pre'); void hero.offsetWidth; requestAnimationFrame(() => { go(); if (gl) gl.intro(2600); }); });
 
   (async () => {
     try {
@@ -44,7 +49,7 @@ if (hero && hero.classList.contains('hero4')){
       gl = createLogo3D(canvas, {fill: .8, maxDpr: Math.min(window.devicePixelRatio || 1, 2.5)});
       layout(); gl.renderAt(0); box.classList.add('gl');
     } catch (e){ gl = null; box.classList.remove('gl'); }
-    requestAnimationFrame(() => { go(); if (gl){ gl.intro(2100); gl.start(); } });
+    requestAnimationFrame(() => { go(); if (gl){ gl.intro(2600); gl.start(); } });
   })();
 
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (!gl) return; if (visible && !document.hidden) gl.start(); else gl.stop(); }, {threshold: .02}).observe(hero);
@@ -75,7 +80,7 @@ if (dlg){
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-video],[data-img]'); if (!b || typeof dlg.showModal !== 'function' || b.closest('.cf:not(.on)')) return;
     e.preventDefault(); t.textContent = b.dataset.title || '';
-    const isVid = !!b.dataset.video; v.hidden = !isVid; im.hidden = isVid; dlg.classList.toggle('isimg', !isVid);
+    const isVid = !!b.dataset.video; v.hidden = !isVid; im.hidden = isVid; dlg.classList.toggle('isimg', !isVid); dlg.classList.toggle('wide', !!b.dataset.wide);
     if (isVid){ v.src = b.dataset.video; dlg.showModal(); v.play().catch(() => {}); }
     else { im.src = b.dataset.img; im.alt = b.querySelector('img') ? b.querySelector('img').alt : ''; dlg.showModal(); }
   });
