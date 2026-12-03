@@ -1,5 +1,5 @@
 // Barnett Marketing 3D logo: glossy extruded mark with a blue-to-violet gradient.
-// createLogo3D(canvas, {fill, maxDpr, preserve}) -> {intro(ms), render(), setPointer(x,y), stop()}
+// createLogo3D(canvas, {fill, maxDpr, preserve, base}) -> {intro(ms), settle(ms), start(), stop(), still(), renderAt(ms), setPointer(x,y), resize()}
 import * as THREE from './three.module.min.js';
 import { RoomEnvironment } from './RoomEnvironment.js';
 import { LOGO } from './logo-path.js';
@@ -51,7 +51,8 @@ export function createLogo3D(canvas, opts = {}){
   }
   fit();
 
-  const BASE = {rx: .07, ry: -.32, rz: .012};
+  const BASE = opts.base || {rx: .07, ry: -.32, rz: .012};
+  let settleStart = -1, settleMs = 700;
   let introStart = -1, introMs = 2000, px = 0, py = 0, sx = 0, sy = 0, raf = 0, running = false, t0 = performance.now();
   function pose(now){
     const t = (now - t0) / 1000;
@@ -62,6 +63,12 @@ export function createLogo3D(canvas, opts = {}){
     group.rotation.set(BASE.rx + (1 - e) * .38 + sy * .1, BASE.ry - (1 - e) * 1.15 + sx * .22 + Math.sin(t * .55) * .045 * e, BASE.rz);
     group.position.set(0, -(1 - e) * 70 + Math.sin(t * .8) * 3 * e, -(1 - e) * 120);
     group.scale.setScalar(.78 + .22 * e);
+    // settle(): ease to a flat, face-on pose (used when the logo lands in the nav)
+    if (settleStart >= 0){
+      const q = ease(clamp((now - settleStart) / settleMs, 0, 1)), r = group.rotation;
+      r.set(r.x * (1 - q), r.y * (1 - q), r.z * (1 - q)); group.position.multiplyScalar(1 - q);
+      group.scale.setScalar(group.scale.x + (1 - group.scale.x) * q);
+    }
     mat.emissiveIntensity = .22 + (1 - e) * .3;
     // light sweep: crosses the face once near the end of the intro, then every ~9 s
     const ls = introStart >= 0 ? (now - introStart) / 1000 - 1.25 : 99, cyc = ls > 2 ? ((ls - 2) % 9) : ls;
@@ -70,7 +77,8 @@ export function createLogo3D(canvas, opts = {}){
   }
   function frame(now){ pose(now); renderer.render(scene, cam); if (running) raf = requestAnimationFrame(frame); }
   return {
-    intro(ms){ introMs = ms || 2000; introStart = performance.now(); },
+    intro(ms){ introMs = ms || 2000; introStart = performance.now(); settleStart = -1; },
+    settle(ms){ settleMs = ms || 700; settleStart = performance.now(); },
     still(){ introStart = performance.now() - 1e5; pose(performance.now()); renderer.render(scene, cam); },
     start(){ if (!running){ running = true; raf = requestAnimationFrame(frame); } },
     stop(){ running = false; cancelAnimationFrame(raf); },

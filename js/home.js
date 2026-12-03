@@ -1,4 +1,4 @@
-// Home page: work coverflow + phone-in-hand app screen.
+// Home page: work coverflow, bento demos, how-it-works.
 // Evan (Dec 3): animations play for every visitor, including phones with Reduce Motion turned on
 const reduce = false;
 
@@ -52,40 +52,61 @@ if (stage){
   addEventListener('resize', place);
 }
 
-/* ---------- phone in hand: map the live screen onto the photo's phone ---------- */
-const hand = document.getElementById('a3hand'), scr = document.getElementById('a3scr');
-if (hand && scr){
-  // screen corners in the photo, as fractions of the image (top-left, top-right, bottom-right, bottom-left)
-  const Q = [[.38571, .02666], [.93333, .10663], [.65, .885], [.08095, .82407]], SW = 375, SH = 812;
-  function solve(A, b){ const n = b.length; for (let i = 0; i < n; i++){ let m = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r; [A[i], A[m]] = [A[m], A[i]]; [b[i], b[m]] = [b[m], b[i]];
-      for (let r = i + 1; r < n; r++){ const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; } }
-    const x = new Array(n); for (let i = n - 1; i >= 0; i--){ let s = b[i]; for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; } return x; }
-  function fit(){
-    const w = hand.clientWidth, h = hand.clientHeight, src = [[0, 0], [SW, 0], [SW, SH], [0, SH]], dst = Q.map(([x, y]) => [x * w, y * h]);
-    const A = [], b = [];
-    for (let i = 0; i < 4; i++){ const [u, v] = src[i], [x, y] = dst[i];
-      A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]); b.push(x); A.push([0, 0, 0, u, v, 1, -u * y, -v * y]); b.push(y); }
-    const k = solve(A, b);
-    scr.style.transform = `matrix3d(${k[0]},${k[3]},0,${k[6]},${k[1]},${k[4]},0,${k[7]},0,0,1,0,${k[2]},${k[5]},0,1)`;
-  }
-  fit(); new ResizeObserver(fit).observe(hand);
+/* ---------- bento: cards rise in with a spring, then each one plays its little demo ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const io = (el, fn, th = .25) => new IntersectionObserver(es => fn(es[0].isIntersecting), {threshold: th}).observe(el);
+const bxg = document.getElementById('bxg');
+if (bxg){
+  io(bxg, on => { if (on) bxg.classList.add('in'); }, .12);
 
-  // counters tick up the first time the phone comes into view; a new-lead banner drops in now and then
-  const nums = [...scr.querySelectorAll('[data-count]')], ban = document.getElementById('pban'), vis = document.getElementById('a3vis');
-  let counted = false, loop = 0;
-  const count = () => { if (counted) return; counted = true; if (reduce) return;
-    nums.forEach(el => { const end = +el.dataset.count, t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 1100); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); };
-  new IntersectionObserver(es => { const on = es[0].isIntersecting; vis.classList.toggle('live', on);
-    if (on){ count(); if (!reduce && !loop){ const show = () => { ban.classList.add('in'); setTimeout(() => ban.classList.remove('in'), 3200); }; setTimeout(show, 900); loop = setInterval(show, 7000); } }
-    else if (loop){ clearInterval(loop); loop = 0; } }, {threshold: .35}).observe(vis);
+  // feature tags: one lights up at a time
+  const tags = [...document.querySelectorAll('#tg span')]; let ti = 0, tOn = false;
+  io(document.getElementById('tg'), on => tOn = on);
+  setInterval(() => { if (!tOn || document.hidden) return; tags.forEach((t, i) => t.classList.toggle('on', i === ti)); ti = (ti + 1) % tags.length; }, 1300);
 
-  // depth on scroll: cards and the giant word drift at different speeds
-  if (!reduce){
-    const word = vis.querySelector('.a3word'), c1 = vis.querySelector('.c1'), c2 = vis.querySelector('.c2');
-    let raf = 0;
-    const step = () => { raf = 0; const r = vis.getBoundingClientRect(), p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      if (Math.abs(p) > 1.4) return;
-      word.style.transform = `translate(-50%, ${p * 60}px)`; c1.style.setProperty('--py', (p * -70) + 'px'); c2.style.setProperty('--py', (p * 50) + 'px'); hand.style.setProperty('--py', (p * -24) + 'px'); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step); }, {passive: true}); step();
+  // approval card: the cursor clicks Approve, the reply goes live
+  const apv = document.getElementById('apv'), yes = document.getElementById('apvY'), cur = document.getElementById('apvC'), st = document.getElementById('apvS');
+  let aOn = false, aRun = false;
+  async function approve(){
+    if (aRun) return; aRun = true;
+    while (aOn){
+      apv.classList.remove('ok'); st.textContent = 'Waiting for you';
+      cur.style.transition = 'none'; cur.style.left = (apv.clientWidth - 22) + 'px'; cur.style.top = (apv.clientHeight + 4) + 'px'; void cur.offsetWidth; cur.style.transition = '';
+      await sleep(900);
+      cur.style.left = (yes.offsetLeft + yes.offsetWidth / 2 - 4) + 'px'; cur.style.top = (yes.offsetTop + yes.offsetHeight / 2 - 2) + 'px';
+      await sleep(1000); yes.classList.add('prs'); await sleep(170); yes.classList.remove('prs');
+      apv.classList.add('ok'); st.textContent = 'Live ✓'; yes.textContent = 'Approved';
+      await sleep(3200); yes.textContent = 'Approve';
+    }
+    aRun = false;
   }
+  io(apv, on => { aOn = on; if (on) approve(); }, .5);
+
+  // booking phone: tap a day, a time, confirm; the confirmation slides up; the reminder arrives
+  const C = document.getElementById('bkC'), tap = document.getElementById('bkTap'), days = [...document.querySelectorAll('#bkD span')], times = [...document.querySelectorAll('#bkT span')];
+  const go = document.getElementById('bkG'), okS = document.getElementById('bkO'), rem = document.getElementById('bkR');
+  let bOn = false, bRun = false;
+  const at = el => { let x = el.offsetWidth / 2, y = el.offsetHeight / 2, e = el; while (e && e !== C){ x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } tap.style.left = x + 'px'; tap.style.top = y + 'px'; };
+  const press = async el => { at(el); await sleep(600); tap.classList.remove('hit'); void tap.offsetWidth; tap.classList.add('hit'); el.classList.add('prs'); await sleep(160); el.classList.remove('prs'); };
+  async function book(){
+    if (bRun) return; bRun = true;
+    while (bOn){
+      [...days, ...times].forEach(x => x.classList.remove('sel')); go.classList.remove('rdy'); okS.classList.remove('on'); rem.classList.remove('on');
+      tap.classList.remove('on'); at(days[1]); await sleep(700); tap.classList.add('on');
+      await press(days[3]); days[3].classList.add('sel'); await sleep(450);
+      await press(times[4]); times[4].classList.add('sel'); go.classList.add('rdy'); await sleep(450);
+      await press(go); await sleep(200); tap.classList.remove('on'); okS.classList.add('on');
+      await sleep(1800); rem.classList.add('on');
+      await sleep(3600);
+    }
+    bRun = false;
+  }
+  io(C, on => { bOn = on; if (on) book(); }, .3);
+
+  // the booking phone turns a little toward the pointer
+  const mp = document.getElementById('bxmp'), ph = mp.querySelector('.ip17');
+  mp.parentElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = mp.getBoundingClientRect(); ph.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 16).toFixed(2) + 'deg'); ph.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 10).toFixed(2) + 'deg'); });
+  mp.parentElement.addEventListener('pointerleave', () => { ph.style.setProperty('--ry', '0deg'); ph.style.setProperty('--rx', '0deg'); });
 }
+const hwl = document.getElementById('hwl');
+if (hwl) io(hwl, on => { if (on) hwl.classList.add('in'); }, .2);
