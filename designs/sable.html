@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sable &amp; Rose Hair Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7EEE9;--ink:#2A1D19;--mute:#6E5A52;--rose:#A4513E;--line:#E6D5CB;--card:#FFFDFB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+.page{position:relative;height:var(--vh);min-height:700px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(700px 500px at 82% 40%,#EBC9BB66,transparent 70%),radial-gradient(600px 400px at 0% 100%,#F1DDD266,transparent 70%),var(--bg)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:28px 64px}
+.links{display:flex;gap:30px;font:500 14.5px Inter;color:var(--mute)}
+.logo{text-align:center}
+.logo b{display:block;font:400 32px/1 Fraunces;letter-spacing:-.01em}
+.logo b em{font-style:italic;color:var(--rose)}
+.logo small{display:block;font:600 10px/1 Inter;letter-spacing:.42em;color:var(--mute);margin-top:7px;padding-left:.42em}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:22px;font:500 14.5px Inter;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font:600 16px Inter;white-space:nowrap}
+.btn.sm{height:44px;padding:0 22px;font-size:14.5px}
+.dark{background:var(--ink);color:#FFF8F4;box-shadow:0 16px 34px -14px #2A1D1999}
+.text{color:var(--ink);border-bottom:1px solid var(--ink);border-radius:0;height:auto;padding:4px 0}
+.mbar{display:none}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:0 64px;align-items:center}
+.eyebrow{font:600 12.5px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+h1{font:300 96px/.98 Fraunces;letter-spacing:-.035em;margin:22px 0 26px}
+h1 em{font-style:italic;font-weight:400;color:var(--rose)}
+.copy p{font-size:19px;line-height:1.65;color:var(--mute);max-width:500px}
+.ctas{display:flex;align-items:center;gap:28px;margin-top:34px}
+.next{display:flex;align-items:center;gap:10px;margin-top:30px;font-size:14.5px;color:var(--mute)}
+.next i{width:8px;height:8px;border-radius:50%;background:#3E9B6B;box-shadow:0 0 0 4px #3E9B6B26}
+.next b{color:var(--ink);font-weight:600}
+.visual{position:relative;height:100%;min-height:600px}
+.arch{position:absolute;right:20px;top:6px;width:430px;height:600px;border-radius:215px 215px 28px 28px;overflow:hidden;box-shadow:0 50px 90px -40px #6B3A2C88}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ring{position:absolute;right:-6px;top:-18px;width:482px;height:652px;border-radius:241px 241px 40px 40px;border:1px solid #A4513E55}
+.small{position:absolute;left:8px;bottom:40px;width:230px;height:270px;border-radius:24px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 40px 70px -30px #6B3A2C99}
+.small img{width:100%;height:100%;object-fit:cover;object-position:55% 30%}
+.card{position:absolute;right:0;bottom:22px;width:300px;background:var(--card);border-radius:22px;padding:20px;box-shadow:0 34px 70px -24px #6B3A2C77,0 0 0 1px #2A1D190D}
+.card h3{font:400 21px Fraunces;letter-spacing:-.01em}
+.card .sub{font-size:13px;color:var(--mute);margin-top:2px}
+.sty{display:flex;gap:10px;margin:16px 0 14px}
+.sty span{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Inter;color:var(--mute)}
+.sty i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 15px Fraunces;font-style:normal;color:#fff}
+.sty .on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--rose)}
+.sty .on{color:var(--ink);font-weight:600}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.times span{height:38px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font:500 13px Inter;color:var(--ink)}
+.times .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card .btn{width:100%;height:46px;margin-top:14px;font-size:14.5px}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 64px 34px;border-top:1px solid var(--line)}
+.svcs div{padding:18px 0 0;display:flex;justify-content:space-between;align-items:baseline;padding-right:28px}
+.svcs div+div{padding-left:28px;border-left:1px solid var(--line)}
+.svcs b{font:400 19px Fraunces}
+.svcs span{font-size:13.5px;color:var(--mute)}
+@media(max-width:600px){
+  .nav{grid-template-columns:auto 1fr;padding:18px 20px}.links{display:none}.logo{text-align:left}.logo b{font-size:26px}.logo small{font-size:8.5px}
+  .right a{display:none}.mbar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+  .hero{display:flex;flex-direction:column;padding:0 20px;gap:18px;align-items:stretch}
+  .visual{order:-1;min-height:0;height:300px}
+  .arch{width:62%;height:300px;right:0;top:0;border-radius:200px 200px 22px 22px}
+  .ring{display:none}
+  .small{width:44%;height:180px;left:0;bottom:0;border-width:4px}
+  .card,.svcs{display:none}
+  h1{font-size:52px;margin:10px 0 14px}
+  .eyebrow{font-size:11px}
+  .copy p{font-size:16px}
+  .ctas{flex-direction:column;align-items:stretch;gap:14px;margin-top:22px}.btn{height:54px}.text{align-self:center}
+  .next{margin-top:18px;justify-content:center;font-size:13.5px}
+}
+
+/*X*/
+:root{--vh:900px}
+html,body{height:auto!important;overflow:visible!important;overflow-x:hidden!important}
+.x-top{position:relative;height:var(--vh);min-height:0!important;overflow:hidden}
+.x{--x-hi:var(--x-acc);--em:italic;font-family:var(--fb);color:var(--x-ink);background:var(--x-bg);-webkit-font-smoothing:antialiased}
+:where(.x) *{box-sizing:border-box;margin:0;padding:0}
+:where(.x) a{color:inherit;text-decoration:none}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.x img{display:block;width:100%;height:100%;object-fit:cover}
+.x-sec{padding:128px 64px;background:var(--x-bg);position:relative}
+.x-sec.alt{background:var(--x-bg2)}.x-sec.tight{padding-block:52px}
+.x-in{max-width:1312px;margin:0 auto}
+.x-eye{display:inline-flex;align-items:center;gap:12px;font:600 12.5px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--x-hi)}
+.x-eye::before{content:"";width:26px;height:1.5px;background:currentColor}
+.x-h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);margin-top:20px;text-wrap:balance}
+.x em{font-style:var(--em);color:var(--x-hi)}
+.x-lead{font-size:18px;line-height:1.65;color:var(--x-mute);max-width:540px;margin-top:20px}
+.x-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:64px;align-items:end;margin-bottom:64px}
+.x-head .x-lead{margin:0 0 6px auto}
+.x-head.x-c{display:block;text-align:center;max-width:860px;margin:0 auto 64px}
+.x-head.x-c .x-lead{margin:20px auto 0}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:var(--br);background:var(--x-acc);color:var(--x-on);font:600 16px var(--fb);white-space:nowrap}
+.x-btn svg{width:18px;height:18px}
+.x-btn.o{background:none;color:var(--x-ink);box-shadow:inset 0 0 0 1.5px var(--x-line2)}
+/* features strip */
+.x-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.x-feat div{padding:8px 32px;border-left:1px solid var(--x-line)}
+.x-feat div:first-child{border-left:0;padding-left:0}
+.x-feat i{display:grid;place-items:center;width:50px;height:50px;border-radius:var(--ri);background:var(--x-tint);color:var(--x-acc);margin-bottom:20px}
+.x-feat b{display:block;font:600 18px/1.25 var(--fb)}
+.x-feat span{display:block;margin-top:6px;font-size:15px;color:var(--x-mute);line-height:1.55}
+/* service rows */
+.x-rows{border-top:1px solid var(--x-line)}
+.x-row{display:grid;grid-template-columns:80px minmax(0,1.05fr) minmax(0,1fr) 230px;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--x-line)}
+.x-row .n{font:600 14px var(--fb);color:var(--x-hi);letter-spacing:.12em}
+.x-row h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3);line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-row p{color:var(--x-mute);font-size:16.5px;line-height:1.6}
+.x-row .ph{height:132px;border-radius:var(--r);overflow:hidden}
+/* cards */
+.x-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.x-card{display:flex;flex-direction:column;background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden}
+.x-card .ph{aspect-ratio:4/3.1}
+.x-card .bd{display:flex;flex-direction:column;flex:1;padding:30px}
+.x-card .x-ic{width:54px;height:54px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-tint);color:var(--x-acc);margin-bottom:24px}
+.x-card .ic svg{width:24px;height:24px}
+.x-card h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);line-height:1.05;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-card p{margin-top:12px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-card .go{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:8px;font:600 14.5px var(--fb);color:var(--x-hi)}
+.x-card .go svg{width:16px;height:16px}
+/* menu */
+.x-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 88px}
+.x-menu h3{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);letter-spacing:var(--ls);text-transform:var(--tt);padding-bottom:18px;border-bottom:1px solid var(--x-line2);margin-bottom:6px}
+.x-menu h3 small{font:600 12px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute)}
+.x-mi{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;gap:0 14px;align-items:baseline;padding:16px 0}
+.x-mi b{font:600 17.5px var(--fb)}
+.x-mi i{border-bottom:1.5px dotted var(--x-line2);transform:translateY(-5px)}
+.x-mi em{font:600 17.5px var(--fb);font-style:normal;color:var(--x-hi)}
+.x-mi span{grid-column:1/-1;color:var(--x-mute);font-size:15px;margin-top:4px}
+/* split */
+.x-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-split.r .x-ph{order:2}
+.x-ph{position:relative;height:660px}
+.x-ph .im{position:absolute;inset:0;border-radius:var(--r2);overflow:hidden}
+.x-chip{position:absolute;left:-32px;bottom:44px;display:flex;align-items:center;gap:14px;padding:16px 24px 16px 16px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line);box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.x-split.r .x-chip{left:auto;right:-32px}
+.x-chip i{width:48px;height:48px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-acc);color:var(--x-on);flex:none}
+.x-chip b{display:block;font:600 16px/1.3 var(--fb)}
+.x-chip span{font-size:14px;color:var(--x-mute)}
+.x-check{list-style:none;margin:32px 0 40px;display:grid;gap:16px}
+.x-check li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5}
+.x-check svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--x-tint);color:var(--x-acc);stroke-width:2.6}
+/* steps */
+.x-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}
+.x-step{position:relative;padding:36px 32px 38px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line)}
+.x-step .n{display:block;font-family:var(--fd);font-weight:var(--dw);font-size:76px;line-height:1;color:var(--x-hi);letter-spacing:var(--ls)}
+.x-step h3{font:600 20px/1.25 var(--fb);margin-top:28px}
+.x-step p{margin-top:10px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-steps.line{gap:40px}
+.x-steps.line .x-step{background:none;border:0;border-radius:0;border-top:1.5px solid var(--x-line2);padding:36px 0 0}
+.x-steps.line .x-step::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--x-acc);box-shadow:0 0 0 6px var(--x-bg)}
+.x-steps.line .x-step .n{font-size:22px;font-family:var(--fb);font-weight:600;letter-spacing:.1em}
+/* accent band */
+.x-band{padding:100px 64px;background:var(--x-acc);color:var(--x-on);position:relative;overflow:hidden}
+.x-band .x-in{display:flex;align-items:center;justify-content:space-between;gap:56px;position:relative}
+.x-band h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);max-width:860px}
+.x-band h2 em{color:inherit;opacity:.72}
+.x-band p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.86;max-width:580px}
+.x-band .act{display:flex;flex-direction:column;align-items:flex-end;gap:18px;flex:none}
+.x-band .x-btn{background:var(--x-on);color:var(--x-acc)}
+.x-band .x-tel{display:flex;align-items:center;gap:10px;font:700 24px var(--fb)}
+.x-band::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:1.5px solid currentColor;opacity:.14}
+.x-band::after{content:"";position:absolute;right:-40px;top:-80px;width:360px;height:360px;border-radius:50%;border:1.5px solid currentColor;opacity:.12}
+/* gallery */
+.x-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px}
+.x-gal div{border-radius:var(--r);overflow:hidden}
+.x-gal .w{grid-column:span 2}.x-gal .t{grid-row:span 2}
+/* faq */
+.x-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:96px;align-items:start}
+.x-q{border-bottom:1px solid var(--x-line);padding:28px 0}
+.x-q:first-child{border-top:1px solid var(--x-line)}
+.x-q b{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 19px/1.35 var(--fb)}
+.x-q b i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--x-line2);flex:none;color:var(--x-hi)}
+.x-q b i svg{width:16px;height:16px}
+.x-q p{margin-top:14px;color:var(--x-mute);font-size:16.5px;line-height:1.65;max-width:620px}
+.x-q.is-on b i{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+/* area + map */
+.x-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:96px;align-items:center}
+.x-towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.x-towns span{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--x-line2);font:500 15.5px var(--fb)}
+.x-towns svg{width:16px;height:16px;color:var(--x-hi)}
+.x-map{position:relative;border-radius:var(--r2);overflow:hidden;background:var(--x-card);border:1px solid var(--x-line)}
+.x-map svg{display:block;width:100%;height:auto;stroke:none}
+/* hours */
+.x-hrs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.x-tbl{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);padding:14px 36px}
+.x-tbl div{display:flex;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--x-line);font-size:17px}
+.x-tbl div:last-child{border:0}
+.x-tbl b{font-weight:600}.x-tbl span{color:var(--x-mute)}.x-tbl span.is-on{color:var(--x-hi);font-weight:600}
+.x-loc{position:relative;border-radius:var(--r);overflow:hidden;min-height:400px;background:var(--x-card);border:1px solid var(--x-line)}
+.x-loc svg.mp{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.x-lc{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:var(--r);background:var(--x-bg);border:1px solid var(--x-line);box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.x-lc b{display:block;font:600 17px var(--fb)}.x-lc span{font-size:14.5px;color:var(--x-mute)}
+.x-lc .x-btn{height:48px;padding:0 20px;font-size:15px}
+/* booking / estimate form */
+.x-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-fc{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r2);padding:42px;box-shadow:0 50px 90px -60px rgba(0,0,0,.6)}
+.x-fc h3{font:600 24px/1.2 var(--fb)}
+.x-fc>p{color:var(--x-mute);font-size:15.5px;margin-top:8px}
+.x-fl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.x-fl label{display:flex;flex-direction:column;gap:8px;font:600 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--x-mute)}
+.x-fl label.w{grid-column:1/-1}
+.x-fl .in{height:56px;border-radius:var(--rf);border:1px solid var(--x-line2);background:var(--x-bg);display:flex;align-items:center;padding:0 18px;font:500 16px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .in.x-mt{color:var(--x-mute)}
+.x-fl .in.sel{justify-content:space-between}
+.x-fl .in.sel::after{content:"";width:8px;height:8px;border-right:2px solid var(--x-mute);border-bottom:2px solid var(--x-mute);transform:rotate(45deg) translateY(-3px)}
+.x-fl .chs{display:flex;flex-wrap:wrap;gap:8px}
+.x-fl .chs span{height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--rf);border:1px solid var(--x-line2);font:600 15px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .chs span.is-on{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+.x-fc .x-btn{width:100%;margin-top:24px}
+.x-fc small{display:block;text-align:center;margin-top:14px;color:var(--x-mute);font-size:13.5px}
+/* statement */
+.x-st{padding:150px 64px;text-align:center;background:var(--x-bg)}
+.x-st p{font-family:var(--fd);font-weight:var(--dw);font-size:var(--hst);line-height:1.02;letter-spacing:var(--ls);text-transform:var(--tt);max-width:1200px;margin:0 auto;text-wrap:balance}
+.x-st small{display:block;margin:30px auto 0;max-width:620px;font-size:18.5px;line-height:1.6;color:var(--x-mute)}
+/* class schedule */
+.x-sch{border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden;background:var(--x-card)}
+.x-sch table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.x-sch th{font:600 12.5px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute);text-align:left;padding:20px;border-bottom:1px solid var(--x-line)}
+.x-sch td{padding:16px 20px;border-bottom:1px solid var(--x-line);border-left:1px solid var(--x-line);height:68px}
+.x-sch tr:last-child td{border-bottom:0}
+.x-sch td:first-child{border-left:0;font-weight:600;white-space:nowrap}
+.x-sch em{display:inline-block;font:600 13.5px var(--fb);padding:7px 11px;border-radius:8px;background:var(--x-tint);color:var(--x-hi)}
+.x-sch em.b{background:var(--x-acc);color:var(--x-on)}
+/* footer */
+.x-foot{padding:96px 64px 36px;background:var(--x-fbg);color:var(--x-ink);overflow:hidden}
+.x-fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:56px}
+.x-fn{font-family:var(--fd);font-weight:var(--dw);font-size:42px;line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-fn small{display:block;font:600 11px var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--x-mute);margin-top:10px}
+.x-fg p{color:var(--x-mute);margin-top:20px;font-size:15.5px;line-height:1.6;max-width:330px}
+.x-fg b{display:block;font:600 12px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--x-mute);margin-bottom:18px}
+.x-fg a,.x-fg span{display:block;padding:5px 0;font-size:15.5px}
+.x-big{font-family:var(--fd);font-weight:var(--dw);font-size:var(--big,min(17vw,250px));line-height:.8;letter-spacing:var(--ls);text-transform:var(--tt);margin-top:80px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--x-line2);text-align:center}
+.x-foot.dk{--x-ink:#F6F1EC;--x-mute:#FFFFFF9E;--x-line:#FFFFFF1F;--x-line2:#FFFFFF3D}
+.x-fb{display:flex;justify-content:space-between;margin-top:64px;padding-top:24px;border-top:1px solid var(--x-line);font-size:13.5px;color:var(--x-mute)}
+@media(max-width:700px){
+  :root{--vh:844px}
+  .x-top{height:auto;min-height:var(--vh)}
+  .x-top>.page{height:auto;min-height:var(--vh)}
+  .x-sec{padding:84px 20px}.x-sec.tight{padding-block:40px}
+  .x-h2{font-size:var(--h2m)}
+  .x-head,.x-split,.x-faq,.x-area,.x-form,.x-hrs,.x-menu{grid-template-columns:minmax(0,1fr);gap:36px}
+  .x-head{margin-bottom:40px}.x-head .x-lead{margin:0}
+  .x-feat{grid-template-columns:1fr 1fr;gap:28px 16px}.x-feat div,.x-feat div:first-child{padding:0;border:0}
+  .x-row{grid-template-columns:44px minmax(0,1fr);gap:8px 12px;padding:24px 0}.x-row p{grid-column:2}.x-row .ph{display:none}
+  .x-row h3{font-size:var(--h3m)}
+  .x-cards{grid-template-columns:minmax(0,1fr)}
+  .x-split.r .x-ph{order:0}.x-ph{height:400px}.x-chip,.x-split.r .x-chip{left:14px;right:auto;bottom:14px}
+  .x-steps{grid-template-columns:minmax(0,1fr)}.x-steps.line{gap:36px}
+  .x-band{padding:72px 20px}.x-band .x-in{flex-direction:column;align-items:flex-start;gap:32px}.x-band h2{font-size:var(--h2m)}.x-band .act{align-items:flex-start}
+  .x-gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:10px}
+  .x-st{padding:100px 22px}.x-st p{font-size:var(--hstm)}
+  .x-sch{overflow-x:auto}.x-sch table{min-width:760px}
+  .x-fc{padding:24px}.x-fl{grid-template-columns:minmax(0,1fr)}
+  .x-tbl{padding:6px 20px}
+  .x-foot{padding:72px 20px 28px}.x-fg{grid-template-columns:1fr 1fr;gap:36px}.x-fg>div:first-child{grid-column:1/-1}
+  .x-fb{flex-direction:column;gap:8px}
+}
+/*/X*/
+</style></head><body>
+<div class="x-top">
+<div class="page">
+  <header class="nav">
+    <nav class="links"><a>Services</a><a>Stylists</a><a>Gift cards</a></nav>
+    <a class="logo"><b>Sable <em>&amp;</em> Rose</b><small>HAIR STUDIO</small></a>
+    <div class="right"><a>Shop</a><a class="btn sm dark">Book now</a><span class="mbar"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span></div>
+  </header>
+  <div class="hero">
+    <div class="copy">
+      <span class="eyebrow">Cuts · Colour · Balayage · Care</span>
+      <h1>Hair that feels<br>like <em>you.</em></h1>
+      <p>A calm, light-filled studio for cuts, colour and treatments. Pick your stylist and a time that suits you, and we'll send a reminder the day before.</p>
+      <div class="ctas"><a class="btn dark">Book an appointment<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn text">Services &amp; prices</a></div>
+      <div class="next"><i></i>Next opening: <b>today, 3:30 PM</b></div>
+    </div>
+    <div class="visual">
+      <div class="ring"></div>
+      <div class="arch"><img src="photos/sable-hero.jpg" alt=""></div>
+      <div class="small"><img src="photos/sable-2.jpg" alt=""></div>
+      <div class="card">
+        <h3>Choose your stylist</h3><div class="sub">Colour refresh · 90 min</div>
+        <div class="sty"><span class="on"><i style="background:#B7786A">M</i>Maya</span><span><i style="background:#8C6A5E">J</i>Jules</span><span><i style="background:#C49A86">A</i>Ana</span><span><i style="background:#E8D6CC;color:#6E5A52">✦</i>Any</span></div>
+        <div class="times"><span>2:00</span><span class="on">3:30</span><span>5:15</span></div>
+        <a class="btn dark">Confirm Thursday</a>
+      </div>
+    </div>
+  </div>
+  <div class="svcs"><div><b>Cut &amp; style</b><span>from $68</span></div><div><b>Colour</b><span>from $95</span></div><div><b>Balayage</b><span>from $180</span></div><div><b>Treatments</b><span>from $35</span></div></div>
+</div>
+</div>
+<main class="x" style="--x-bg:#F7EEE9;--x-bg2:#F2E5DE;--x-fbg:#2A1D19;--x-ink:#2A1D19;--x-mute:#6E5A52;--x-acc:#A4513E;--x-on:#FFFDFB;--x-card:#FFFDFB;--x-line:#E6D5CB;--x-line2:#D8C1B4;--x-tint:#A4513E14;--fd:Fraunces;--fb:Inter;--dw:300;--tt:none;--ls:-.03em;--lh:1;--h2:80px;--h2m:48px;--h3:44px;--h3m:30px;--h3s:34px;--hst:92px;--hstm:46px;--r:24px;--r2:200px 200px 28px 28px;--ri:50%;--br:999px;--rf:999px"><section class="x-st "><p>Hair that feels like you, <em>only more so.</em></p><small>Thoughtful cuts and lived-in colour, done slowly and properly, in a quiet studio.</small></section><section class="x-sec alt"><div class="x-in"><div class="x-head x-c"><span class="x-eye">The menu</span><h2 class="x-h2">Services <em>&amp; pricing</em></h2><p class="x-lead">Prices vary by length and stylist. Your consultation is always free.</p></div><div class="x-menu"><div><h3>Cuts<small>from</small></h3><div class="x-mi"><b>Cut &amp; style</b><i></i><em>$68</em><span>Wash, cut and blow-dry</span></div><div class="x-mi"><b>Short cut</b><i></i><em>$42</em><span>Clipper or scissor, finished with styling</span></div><div class="x-mi"><b>Kids, under 12</b><i></i><em>$30</em></div><div class="x-mi"><b>Blow-dry &amp; style</b><i></i><em>$45</em></div></div><div><h3>Colour<small>from</small></h3><div class="x-mi"><b>Root touch-up</b><i></i><em>$85</em><span>Up to 1 inch of regrowth</span></div><div class="x-mi"><b>Full colour</b><i></i><em>$110</em></div><div class="x-mi"><b>Gloss &amp; tone</b><i></i><em>$55</em><span>Shine and refresh between colours</span></div><div class="x-mi"><b>Colour correction</b><i></i><em>Consult</em></div></div><div><h3>Balayage<small>from</small></h3><div class="x-mi"><b>Balayage</b><i></i><em>$210</em><span>Hand-painted, soft and low maintenance</span></div><div class="x-mi"><b>Partial highlights</b><i></i><em>$140</em></div><div class="x-mi"><b>Full highlights</b><i></i><em>$185</em></div></div><div><h3>Treatments<small>from</small></h3><div class="x-mi"><b>Bond repair</b><i></i><em>$35</em><span>Add to any service</span></div><div class="x-mi"><b>Scalp ritual</b><i></i><em>$40</em></div><div class="x-mi"><b>Smoothing treatment</b><i></i><em>$250</em><span>Frizz control for up to 3 months</span></div></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">The work</span><h2 class="x-h2">Soft, lived-in, <em>yours.</em></h2></div><p class="x-lead">Colour that grows out beautifully and cuts that fall into place.</p></div><div class="x-gal"><div class="t"><img src="photos/sable-hero.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="w"><img src="photos/sable-2.jpg" alt="" loading="lazy" style="object-position:50% 40%"></div><div class=""><img src="photos/sable-5.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class=""><img src="photos/sable-6.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="w"><img src="photos/sable-3.jpg" alt="" loading="lazy" style="object-position:50% 45%"></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-split"><div class="x-ph"><div class="im"><img src="photos/sable-4.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="x-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.1 8.1L20 20M8.1 15.9L20 4"/></svg></i><div><b>Next opening</b><span>Thursday, 2:15 PM</span></div></div></div><div><span class="x-eye">The studio</span><h2 class="x-h2">A calm chair and <em>a clear plan.</em></h2><p class="x-lead">Every appointment starts with a real conversation about your hair, your routine and how much time you want to spend on it each morning.</p><ul class="x-check"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free 15-minute consultations</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Plant-based colour lines</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>An aftercare plan to take home</span></li></ul><a class="x-btn">Book a consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">Visit us</span><h2 class="x-h2">Hours <em>&amp; location</em></h2></div></div><div class="x-hrs"><div class="x-tbl"><div><b>Monday</b><span>Closed</span></div><div><b>Tuesday, Wednesday</b><span>10 AM to 7 PM</span></div><div><b>Thursday, Friday</b><span class=is-on>10 AM to 8 PM</span></div><div><b>Saturday</b><span>9 AM to 4 PM</span></div><div><b>Sunday</b><span>Closed</span></div></div><div class="x-loc"><svg class="mp" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="420" fill="var(--x-card)"/><path d="M0 150H600M0 300H600M140 0V420M330 0V420M480 0V420" stroke="var(--x-line2)" stroke-width="14"/><path d="M0 60L600 250M60 420L560 0" stroke="var(--x-line)" stroke-width="8"/><rect x="350" y="170" width="110" height="110" rx="10" fill="var(--x-tint)"/><circle cx="405" cy="200" r="34" fill="var(--x-hi)" opacity=".18"/><path d="M405 222s-18-15-18-29a18 18 0 0 1 36 0c0 14-18 29-18 29z" fill="var(--x-hi)"/><circle cx="405" cy="193" r="6" fill="var(--x-bg)"/></svg><div class="x-lc"><div><b>Downtown Fonthill</b><span>Free street parking out front</span></div><a class="x-btn">Directions</a></div></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-form"><div><span class="x-eye">Book online</span><h2 class="x-h2">Find <em>your time.</em></h2><p class="x-lead">Choose a service and a stylist. We'll confirm by text and send a reminder the day before.</p></div><div class="x-fc"><h3>Book an appointment</h3><p>Pick a service to see open times.</p><div class="x-fl"><label>Service<span class="in sel">Balayage</span></label><label>Stylist<span class="in sel">Any stylist</span></label><label class="w">Open times<span class="chs"><span class="is-on">Thu 2:15 PM</span><span class="">Fri 11:00 AM</span><span class="">Sat 9:30 AM</span></span></label><label>Name<span class="in x-mt">Your name</span></label><label>Phone<span class="in x-mt">Mobile number</span></label></div><a class="x-btn">Request booking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>No deposit needed for consultations.</small></div></div></div></section><footer class="x-foot dk"><div class="x-in"><div class="x-fg"><div><div class="x-fn">Sable <em>&amp;</em> Rose<small>Hair Studio</small></div><p>Cuts, colour and care in downtown Fonthill.</p></div><div><b>Services</b><span>Cuts</span><span>Colour</span><span>Balayage</span><span>Treatments</span></div><div><b>Studio</b><span>Our stylists</span><span>Gift cards</span><span>Policies</span><span>Careers</span></div><div><b>Visit</b><span>Tue to Sat</span><span>Downtown Fonthill</span><span>@sableandrose</span></div></div><div class="x-fb"><span>© 2026 Sable <em>&amp;</em> Rose. Design concept, made-up business.</span><span>Website by Barnett Marketing</span></div></div></footer></main>
+<a class="bm-pill" href="../websites.html" hidden><b>Design concept</b><span>Made-up business · website by Barnett Marketing</span><i>Back</i></a>
+<style>.bm-pill{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:rgba(9,13,21,.88);color:#fff;font:500 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bm-pill b{font-weight:600}.bm-pill span{color:#B9C2D3}.bm-pill i{font-style:normal;font-weight:600;padding:7px 14px;border-radius:999px;background:#397BFF}
+@media(max-width:600px){.bm-pill span{display:none}}</style>
+<script>if(window.top===window.self)document.querySelector('.bm-pill').hidden=false;else addEventListener('load',function(){setTimeout(function(){parent.postMessage({bm:'design',h:document.documentElement.scrollHeight},'*')},150)})</script>
+</body></html>

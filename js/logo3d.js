@@ -1,8 +1,10 @@
 // Barnett Marketing 3D logo: glossy extruded mark with a blue-to-violet gradient.
-// createLogo3D(canvas, {fill, maxDpr, preserve, base}) -> {intro(ms), settle(ms), start(), stop(), still(), renderAt(ms), setPointer(x,y), resize()}
+// createLogo3D(canvas, {fill, maxDpr, preserve, base, carve}) -> {intro(ms), settle(ms), carve(p), start(), stop(), still(), renderAt(ms), setPointer(x,y), resize()}
+// carve: true starts the mark solid (the arrow gap filled in); carve(p) removes the fill up to p (0..1 along the arrow path).
 import * as THREE from './three.module.min.js';
 import { RoomEnvironment } from './RoomEnvironment.js';
 import { LOGO } from './logo-path.js';
+import { FILL } from './logo-fill.js';
 
 const ease = t => 1 - Math.pow(1 - t, 3);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -17,22 +19,32 @@ export function createLogo3D(canvas, opts = {}){
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const shapes = LOGO.map(f => { const pts = []; for (let i = 0; i < f.length; i += 2) pts.push(new THREE.Vector2(f[i] - 140, 96.5 - f[i + 1])); return new THREE.Shape(pts); });
-  const geo = new THREE.ExtrudeGeometry(shapes, {depth: 24, bevelEnabled: true, bevelThickness: 9, bevelSize: 5, bevelSegments: 12, curveSegments: 4});
-  geo.deleteAttribute('uv');
-  geo.translate(0, 0, -12); geo.computeVertexNormals();
-  // gradient: electric blue (left) -> violet -> orchid (right), a little lighter at the top
-  const P = geo.attributes.position, C = new Float32Array(P.count * 3);
+  const toShape = f => { const pts = []; for (let i = 0; i < f.length; i += 2) pts.push(new THREE.Vector2(f[i] - 140, 96.5 - f[i + 1])); return new THREE.Shape(pts); };
+  // gradient: electric blue (left) -> violet -> orchid (right), a little lighter at the top (by position, so pieces match)
   const stops = [new THREE.Color('#1F4FFF'), new THREE.Color('#5A3DFF'), new THREE.Color('#A43DFF')], c = new THREE.Color();
-  for (let i = 0; i < P.count; i++){
-    const t = clamp((P.getX(i) + 150) / 300 * .82 + (P.getY(i) + 100) / 200 * .18, 0, 1);
-    if (t < .5) c.copy(stops[0]).lerp(stops[1], t * 2); else c.copy(stops[1]).lerp(stops[2], (t - .5) * 2);
-    C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b;
+  function extrude(shapes, flat){
+    // flat: no bevel, full thickness, a hair proud of the face, so the fill slices meet the mark and each other without seams
+    const geo = flat ? new THREE.ExtrudeGeometry(shapes, {depth: 42, bevelEnabled: false, curveSegments: 4})
+      : new THREE.ExtrudeGeometry(shapes, {depth: 24, bevelEnabled: true, bevelThickness: 9, bevelSize: 5, bevelSegments: 12, curveSegments: 4});
+    geo.deleteAttribute('uv');
+    geo.translate(0, 0, flat ? -20.8 : -12); geo.computeVertexNormals();
+    const P = geo.attributes.position, C = new Float32Array(P.count * 3);
+    for (let i = 0; i < P.count; i++){
+      const t = clamp((P.getX(i) + 150) / 300 * .82 + (P.getY(i) + 100) / 200 * .18, 0, 1);
+      if (t < .5) c.copy(stops[0]).lerp(stops[1], t * 2); else c.copy(stops[1]).lerp(stops[2], (t - .5) * 2);
+      C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    return geo;
   }
-  geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+  const geo = extrude(LOGO.map(toShape), false);
   const mat = new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: .14, metalness: 0, clearcoat: 1, clearcoatRoughness: .04,
     iridescence: .3, iridescenceIOR: 1.3, envMapIntensity: .75, emissive: new THREE.Color('#2A1696'), emissiveIntensity: .22});
   const mesh = new THREE.Mesh(geo, mat), group = new THREE.Group(); group.add(mesh); scene.add(group);
+  // the arrow gap as solid slices, removed one by one as the arrow passes
+  // side walls lose depth ties to faces (no seam lines where slices overlap)
+  const matWall = mat.clone(); matWall.polygonOffset = true; matWall.polygonOffsetFactor = 4; matWall.polygonOffsetUnits = 8;
+  const slices = opts.carve ? FILL.map(f => { const m = new THREE.Mesh(extrude([toShape(f.p)], true), [mat, matWall]); m.userData.t = f.t; group.add(m); return m; }) : [];
 
   const key = new THREE.DirectionalLight('#FFD6B8', 1.6); key.position.set(240, 260, 320); scene.add(key);
   const rim = new THREE.DirectionalLight('#B57CFF', 4.2); rim.position.set(-320, 140, -260); scene.add(rim);
@@ -69,7 +81,7 @@ export function createLogo3D(canvas, opts = {}){
       r.set(r.x * (1 - q), r.y * (1 - q), r.z * (1 - q)); group.position.multiplyScalar(1 - q);
       group.scale.setScalar(group.scale.x + (1 - group.scale.x) * q);
     }
-    mat.emissiveIntensity = .22 + (1 - e) * .3;
+    mat.emissiveIntensity = matWall.emissiveIntensity = .22 + (1 - e) * .3;
     // light sweep: crosses the face once near the end of the intro, then every ~9 s
     const ls = introStart >= 0 ? (now - introStart) / 1000 - 1.25 : 99, cyc = ls > 2 ? ((ls - 2) % 9) : ls;
     const s = clamp(cyc / 1.3, 0, 1);
@@ -79,6 +91,7 @@ export function createLogo3D(canvas, opts = {}){
   return {
     intro(ms){ introMs = ms || 2000; introStart = performance.now(); settleStart = -1; },
     settle(ms){ settleMs = ms || 700; settleStart = performance.now(); },
+    carve(p){ slices.forEach(m => { m.visible = m.userData.t > p; }); },
     still(){ introStart = performance.now() - 1e5; pose(performance.now()); renderer.render(scene, cam); },
     start(){ if (!running){ running = true; raf = requestAnimationFrame(frame); } },
     stop(){ running = false; cancelAnimationFrame(raf); },

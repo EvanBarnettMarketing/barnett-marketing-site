@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrel Roofing & Exteriors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;100,900;112,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0F16;--txt:#F5F2EC;--mute:#C3CAD4;--amber:#F4A53B;--amber2:#FFC067;--line:#FFFFFF24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--txt);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;height:var(--vh);min-height:700px;overflow:hidden;display:flex;flex-direction:column}
+.bg{position:absolute;top:0;right:-4%;height:100%;width:112%;object-fit:cover;object-position:62% 46%;filter:saturate(1.06) contrast(1.04)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#070B11F2 0%,#070B11D9 30%,#070B1166 56%,#070B1100 74%),linear-gradient(0deg,#070B11 0%,#070B1100 34%),linear-gradient(180deg,#070B11B3 0%,#070B1100 18%)}
+.nav{position:relative;z-index:2;display:flex;align-items:center;gap:40px;padding:26px 64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mk{width:42px;height:42px;border-radius:12px;background:var(--amber);display:grid;place-items:center;color:#1A1206}
+.logo .mk svg{width:26px;height:26px;stroke-width:2.6}
+.logo b{display:block;font:800 21px/1 Archivo;font-stretch:112%;letter-spacing:.06em}
+.logo small{display:block;font:500 11px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.links{display:flex;gap:34px;margin-left:auto;font:500 15px Inter;color:#E7EAEF}
+.right{display:flex;align-items:center;gap:22px}
+.call{display:flex;align-items:center;gap:8px;font:600 15px Inter}
+.call svg{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:14px;font:650 16px Inter;letter-spacing:-.005em;white-space:nowrap}
+.btn.sm{height:46px;padding:0 20px;font-size:15px;border-radius:12px}
+.amber{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#1A1206;box-shadow:0 12px 30px -10px #F4A53BAA,inset 0 1px 0 #FFFFFF80}
+.ghost{border:1px solid #FFFFFF40;background:#FFFFFF0F;backdrop-filter:blur(8px);color:#fff}
+.content{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:center;gap:60px;padding:0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 12px;border-radius:999px;background:#FFFFFF14;border:1px solid var(--line);backdrop-filter:blur(8px);font:600 13px Inter;color:#F1F3F6}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px #3DDC8433}
+h1{font:900 92px/.94 Archivo;font-stretch:100%;letter-spacing:-.035em;margin:26px 0 24px;max-width:720px;text-wrap:balance}
+h1 span{color:var(--amber)}
+.copy p{font-size:19px;line-height:1.6;color:var(--mute);max-width:560px}
+.ctas{display:flex;gap:14px;margin-top:34px}
+.trust{display:flex;gap:26px;list-style:none;margin-top:34px;font:500 14.5px Inter;color:#E3E7EC}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{color:var(--amber)}
+.book{align-self:center;background:#0E141DCC;border:1px solid #FFFFFF26;border-radius:24px;padding:26px;backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 40px 80px -30px #000E,inset 0 1px 0 #FFFFFF1F}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.bhead b{font:800 21px Archivo;letter-spacing:-.01em}
+.bhead span{font:600 12px Inter;color:var(--amber);letter-spacing:.04em}
+label{display:block;font:600 12.5px Inter;color:#AEB7C3;margin:16px 0 9px;letter-spacing:.02em}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#FFFFFF0D;border:1px solid #FFFFFF1A;border-radius:12px;padding:4px}
+.seg span{height:38px;display:grid;place-items:center;border-radius:9px;font:600 13.5px Inter;color:#D5DAE1}
+.seg .on{background:#fff;color:#0A0F16}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.days span{display:flex;flex-direction:column;align-items:center;padding:9px 0;border-radius:12px;border:1px solid #FFFFFF21;font:500 12px Inter;color:#AEB7C3}
+.days b{font:800 20px Archivo;color:#fff;margin-top:2px}
+.days .on{border-color:var(--amber);background:#F4A53B1F;color:var(--amber2)}
+.field{display:flex;align-items:center;gap:10px;height:48px;border-radius:12px;border:1px solid #FFFFFF21;padding:0 14px;color:#8E99A8;font-size:14.5px;margin-top:16px}
+.field svg{color:#AEB7C3}
+.book .btn{width:100%;margin-top:18px}
+.book small{display:block;text-align:center;font-size:12.5px;color:#93A0B0;margin-top:12px}
+.strip{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;padding:0 64px 34px}
+.svc{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#FFFFFF0F;border:1px solid #FFFFFF1F;backdrop-filter:blur(14px)}
+.svc img{width:88px;height:62px;border-radius:11px;object-fit:cover}
+.svc .ic{width:46px;height:46px;border-radius:12px;background:#FFFFFF14;display:grid;place-items:center;color:var(--amber)}
+.svc .ic svg{width:22px;height:22px}
+.svc b{display:block;font:700 15px Inter}
+.svc span{display:block;font-size:13px;color:#AEB7C3}
+.mbar{display:none}
+@media(max-width:600px){
+  .bg{width:200%;right:-78%;height:56%;object-position:60% 40%}
+  .shade{background:linear-gradient(0deg,#070B11 0%,#070B11 46%,#070B11D9 54%,#070B1100 76%),linear-gradient(180deg,#070B11CC 0%,#070B1100 20%)}
+  .content{flex:none}
+  .nav{padding:18px 20px;gap:12px}.links,.call,.right .btn{display:none}
+  .right{margin-left:auto}.mbar{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#FFFFFF1A;border:1px solid #FFFFFF26;backdrop-filter:blur(10px)}
+  .logo .mk{width:36px;height:36px}.logo b{font-size:18px}.logo small{font-size:9.5px}
+  .content{display:block;padding:0 20px;margin-top:auto}
+  .eyebrow{font-size:12px;height:30px}
+  h1{font-size:50px;margin:16px 0 14px}
+  .copy p{font-size:16px}
+  .ctas{flex-direction:column;gap:10px;margin-top:22px}.btn{width:100%;height:54px}
+  .trust{flex-wrap:wrap;gap:10px 16px;margin-top:20px;font-size:13px}
+  .book,.strip{display:none}
+  .hero{padding-bottom:30px}
+}
+
+/*X*/
+:root{--vh:900px}
+html,body{height:auto!important;overflow:visible!important;overflow-x:hidden!important}
+.x-top{position:relative;height:var(--vh);min-height:0!important;overflow:hidden}
+.x{--x-hi:var(--x-acc);--em:italic;font-family:var(--fb);color:var(--x-ink);background:var(--x-bg);-webkit-font-smoothing:antialiased}
+:where(.x) *{box-sizing:border-box;margin:0;padding:0}
+:where(.x) a{color:inherit;text-decoration:none}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.x img{display:block;width:100%;height:100%;object-fit:cover}
+.x-sec{padding:128px 64px;background:var(--x-bg);position:relative}
+.x-sec.alt{background:var(--x-bg2)}.x-sec.tight{padding-block:52px}
+.x-in{max-width:1312px;margin:0 auto}
+.x-eye{display:inline-flex;align-items:center;gap:12px;font:600 12.5px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--x-hi)}
+.x-eye::before{content:"";width:26px;height:1.5px;background:currentColor}
+.x-h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);margin-top:20px;text-wrap:balance}
+.x em{font-style:var(--em);color:var(--x-hi)}
+.x-lead{font-size:18px;line-height:1.65;color:var(--x-mute);max-width:540px;margin-top:20px}
+.x-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:64px;align-items:end;margin-bottom:64px}
+.x-head .x-lead{margin:0 0 6px auto}
+.x-head.x-c{display:block;text-align:center;max-width:860px;margin:0 auto 64px}
+.x-head.x-c .x-lead{margin:20px auto 0}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:var(--br);background:var(--x-acc);color:var(--x-on);font:600 16px var(--fb);white-space:nowrap}
+.x-btn svg{width:18px;height:18px}
+.x-btn.o{background:none;color:var(--x-ink);box-shadow:inset 0 0 0 1.5px var(--x-line2)}
+/* features strip */
+.x-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.x-feat div{padding:8px 32px;border-left:1px solid var(--x-line)}
+.x-feat div:first-child{border-left:0;padding-left:0}
+.x-feat i{display:grid;place-items:center;width:50px;height:50px;border-radius:var(--ri);background:var(--x-tint);color:var(--x-acc);margin-bottom:20px}
+.x-feat b{display:block;font:600 18px/1.25 var(--fb)}
+.x-feat span{display:block;margin-top:6px;font-size:15px;color:var(--x-mute);line-height:1.55}
+/* service rows */
+.x-rows{border-top:1px solid var(--x-line)}
+.x-row{display:grid;grid-template-columns:80px minmax(0,1.05fr) minmax(0,1fr) 230px;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--x-line)}
+.x-row .n{font:600 14px var(--fb);color:var(--x-hi);letter-spacing:.12em}
+.x-row h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3);line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-row p{color:var(--x-mute);font-size:16.5px;line-height:1.6}
+.x-row .ph{height:132px;border-radius:var(--r);overflow:hidden}
+/* cards */
+.x-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.x-card{display:flex;flex-direction:column;background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden}
+.x-card .ph{aspect-ratio:4/3.1}
+.x-card .bd{display:flex;flex-direction:column;flex:1;padding:30px}
+.x-card .x-ic{width:54px;height:54px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-tint);color:var(--x-acc);margin-bottom:24px}
+.x-card .ic svg{width:24px;height:24px}
+.x-card h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);line-height:1.05;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-card p{margin-top:12px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-card .go{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:8px;font:600 14.5px var(--fb);color:var(--x-hi)}
+.x-card .go svg{width:16px;height:16px}
+/* menu */
+.x-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 88px}
+.x-menu h3{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);letter-spacing:var(--ls);text-transform:var(--tt);padding-bottom:18px;border-bottom:1px solid var(--x-line2);margin-bottom:6px}
+.x-menu h3 small{font:600 12px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute)}
+.x-mi{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;gap:0 14px;align-items:baseline;padding:16px 0}
+.x-mi b{font:600 17.5px var(--fb)}
+.x-mi i{border-bottom:1.5px dotted var(--x-line2);transform:translateY(-5px)}
+.x-mi em{font:600 17.5px var(--fb);font-style:normal;color:var(--x-hi)}
+.x-mi span{grid-column:1/-1;color:var(--x-mute);font-size:15px;margin-top:4px}
+/* split */
+.x-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-split.r .x-ph{order:2}
+.x-ph{position:relative;height:660px}
+.x-ph .im{position:absolute;inset:0;border-radius:var(--r2);overflow:hidden}
+.x-chip{position:absolute;left:-32px;bottom:44px;display:flex;align-items:center;gap:14px;padding:16px 24px 16px 16px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line);box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.x-split.r .x-chip{left:auto;right:-32px}
+.x-chip i{width:48px;height:48px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-acc);color:var(--x-on);flex:none}
+.x-chip b{display:block;font:600 16px/1.3 var(--fb)}
+.x-chip span{font-size:14px;color:var(--x-mute)}
+.x-check{list-style:none;margin:32px 0 40px;display:grid;gap:16px}
+.x-check li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5}
+.x-check svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--x-tint);color:var(--x-acc);stroke-width:2.6}
+/* steps */
+.x-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}
+.x-step{position:relative;padding:36px 32px 38px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line)}
+.x-step .n{display:block;font-family:var(--fd);font-weight:var(--dw);font-size:76px;line-height:1;color:var(--x-hi);letter-spacing:var(--ls)}
+.x-step h3{font:600 20px/1.25 var(--fb);margin-top:28px}
+.x-step p{margin-top:10px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-steps.line{gap:40px}
+.x-steps.line .x-step{background:none;border:0;border-radius:0;border-top:1.5px solid var(--x-line2);padding:36px 0 0}
+.x-steps.line .x-step::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--x-acc);box-shadow:0 0 0 6px var(--x-bg)}
+.x-steps.line .x-step .n{font-size:22px;font-family:var(--fb);font-weight:600;letter-spacing:.1em}
+/* accent band */
+.x-band{padding:100px 64px;background:var(--x-acc);color:var(--x-on);position:relative;overflow:hidden}
+.x-band .x-in{display:flex;align-items:center;justify-content:space-between;gap:56px;position:relative}
+.x-band h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);max-width:860px}
+.x-band h2 em{color:inherit;opacity:.72}
+.x-band p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.86;max-width:580px}
+.x-band .act{display:flex;flex-direction:column;align-items:flex-end;gap:18px;flex:none}
+.x-band .x-btn{background:var(--x-on);color:var(--x-acc)}
+.x-band .x-tel{display:flex;align-items:center;gap:10px;font:700 24px var(--fb)}
+.x-band::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:1.5px solid currentColor;opacity:.14}
+.x-band::after{content:"";position:absolute;right:-40px;top:-80px;width:360px;height:360px;border-radius:50%;border:1.5px solid currentColor;opacity:.12}
+/* gallery */
+.x-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px}
+.x-gal div{border-radius:var(--r);overflow:hidden}
+.x-gal .w{grid-column:span 2}.x-gal .t{grid-row:span 2}
+/* faq */
+.x-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:96px;align-items:start}
+.x-q{border-bottom:1px solid var(--x-line);padding:28px 0}
+.x-q:first-child{border-top:1px solid var(--x-line)}
+.x-q b{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 19px/1.35 var(--fb)}
+.x-q b i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--x-line2);flex:none;color:var(--x-hi)}
+.x-q b i svg{width:16px;height:16px}
+.x-q p{margin-top:14px;color:var(--x-mute);font-size:16.5px;line-height:1.65;max-width:620px}
+.x-q.is-on b i{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+/* area + map */
+.x-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:96px;align-items:center}
+.x-towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.x-towns span{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--x-line2);font:500 15.5px var(--fb)}
+.x-towns svg{width:16px;height:16px;color:var(--x-hi)}
+.x-map{position:relative;border-radius:var(--r2);overflow:hidden;background:var(--x-card);border:1px solid var(--x-line)}
+.x-map svg{display:block;width:100%;height:auto;stroke:none}
+/* hours */
+.x-hrs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.x-tbl{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);padding:14px 36px}
+.x-tbl div{display:flex;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--x-line);font-size:17px}
+.x-tbl div:last-child{border:0}
+.x-tbl b{font-weight:600}.x-tbl span{color:var(--x-mute)}.x-tbl span.is-on{color:var(--x-hi);font-weight:600}
+.x-loc{position:relative;border-radius:var(--r);overflow:hidden;min-height:400px;background:var(--x-card);border:1px solid var(--x-line)}
+.x-loc svg.mp{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.x-lc{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:var(--r);background:var(--x-bg);border:1px solid var(--x-line);box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.x-lc b{display:block;font:600 17px var(--fb)}.x-lc span{font-size:14.5px;color:var(--x-mute)}
+.x-lc .x-btn{height:48px;padding:0 20px;font-size:15px}
+/* booking / estimate form */
+.x-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-fc{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r2);padding:42px;box-shadow:0 50px 90px -60px rgba(0,0,0,.6)}
+.x-fc h3{font:600 24px/1.2 var(--fb)}
+.x-fc>p{color:var(--x-mute);font-size:15.5px;margin-top:8px}
+.x-fl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.x-fl label{display:flex;flex-direction:column;gap:8px;font:600 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--x-mute)}
+.x-fl label.w{grid-column:1/-1}
+.x-fl .in{height:56px;border-radius:var(--rf);border:1px solid var(--x-line2);background:var(--x-bg);display:flex;align-items:center;padding:0 18px;font:500 16px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .in.x-mt{color:var(--x-mute)}
+.x-fl .in.sel{justify-content:space-between}
+.x-fl .in.sel::after{content:"";width:8px;height:8px;border-right:2px solid var(--x-mute);border-bottom:2px solid var(--x-mute);transform:rotate(45deg) translateY(-3px)}
+.x-fl .chs{display:flex;flex-wrap:wrap;gap:8px}
+.x-fl .chs span{height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--rf);border:1px solid var(--x-line2);font:600 15px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .chs span.is-on{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+.x-fc .x-btn{width:100%;margin-top:24px}
+.x-fc small{display:block;text-align:center;margin-top:14px;color:var(--x-mute);font-size:13.5px}
+/* statement */
+.x-st{padding:150px 64px;text-align:center;background:var(--x-bg)}
+.x-st p{font-family:var(--fd);font-weight:var(--dw);font-size:var(--hst);line-height:1.02;letter-spacing:var(--ls);text-transform:var(--tt);max-width:1200px;margin:0 auto;text-wrap:balance}
+.x-st small{display:block;margin:30px auto 0;max-width:620px;font-size:18.5px;line-height:1.6;color:var(--x-mute)}
+/* class schedule */
+.x-sch{border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden;background:var(--x-card)}
+.x-sch table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.x-sch th{font:600 12.5px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute);text-align:left;padding:20px;border-bottom:1px solid var(--x-line)}
+.x-sch td{padding:16px 20px;border-bottom:1px solid var(--x-line);border-left:1px solid var(--x-line);height:68px}
+.x-sch tr:last-child td{border-bottom:0}
+.x-sch td:first-child{border-left:0;font-weight:600;white-space:nowrap}
+.x-sch em{display:inline-block;font:600 13.5px var(--fb);padding:7px 11px;border-radius:8px;background:var(--x-tint);color:var(--x-hi)}
+.x-sch em.b{background:var(--x-acc);color:var(--x-on)}
+/* footer */
+.x-foot{padding:96px 64px 36px;background:var(--x-fbg);color:var(--x-ink);overflow:hidden}
+.x-fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:56px}
+.x-fn{font-family:var(--fd);font-weight:var(--dw);font-size:42px;line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-fn small{display:block;font:600 11px var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--x-mute);margin-top:10px}
+.x-fg p{color:var(--x-mute);margin-top:20px;font-size:15.5px;line-height:1.6;max-width:330px}
+.x-fg b{display:block;font:600 12px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--x-mute);margin-bottom:18px}
+.x-fg a,.x-fg span{display:block;padding:5px 0;font-size:15.5px}
+.x-big{font-family:var(--fd);font-weight:var(--dw);font-size:var(--big,min(17vw,250px));line-height:.8;letter-spacing:var(--ls);text-transform:var(--tt);margin-top:80px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--x-line2);text-align:center}
+.x-foot.dk{--x-ink:#F6F1EC;--x-mute:#FFFFFF9E;--x-line:#FFFFFF1F;--x-line2:#FFFFFF3D}
+.x-fb{display:flex;justify-content:space-between;margin-top:64px;padding-top:24px;border-top:1px solid var(--x-line);font-size:13.5px;color:var(--x-mute)}
+@media(max-width:700px){
+  :root{--vh:844px}
+  .x-top{height:auto;min-height:var(--vh)}
+  .x-top>.page{height:auto;min-height:var(--vh)}
+  .x-sec{padding:84px 20px}.x-sec.tight{padding-block:40px}
+  .x-h2{font-size:var(--h2m)}
+  .x-head,.x-split,.x-faq,.x-area,.x-form,.x-hrs,.x-menu{grid-template-columns:minmax(0,1fr);gap:36px}
+  .x-head{margin-bottom:40px}.x-head .x-lead{margin:0}
+  .x-feat{grid-template-columns:1fr 1fr;gap:28px 16px}.x-feat div,.x-feat div:first-child{padding:0;border:0}
+  .x-row{grid-template-columns:44px minmax(0,1fr);gap:8px 12px;padding:24px 0}.x-row p{grid-column:2}.x-row .ph{display:none}
+  .x-row h3{font-size:var(--h3m)}
+  .x-cards{grid-template-columns:minmax(0,1fr)}
+  .x-split.r .x-ph{order:0}.x-ph{height:400px}.x-chip,.x-split.r .x-chip{left:14px;right:auto;bottom:14px}
+  .x-steps{grid-template-columns:minmax(0,1fr)}.x-steps.line{gap:36px}
+  .x-band{padding:72px 20px}.x-band .x-in{flex-direction:column;align-items:flex-start;gap:32px}.x-band h2{font-size:var(--h2m)}.x-band .act{align-items:flex-start}
+  .x-gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:10px}
+  .x-st{padding:100px 22px}.x-st p{font-size:var(--hstm)}
+  .x-sch{overflow-x:auto}.x-sch table{min-width:760px}
+  .x-fc{padding:24px}.x-fl{grid-template-columns:minmax(0,1fr)}
+  .x-tbl{padding:6px 20px}
+  .x-foot{padding:72px 20px 28px}.x-fg{grid-template-columns:1fr 1fr;gap:36px}.x-fg>div:first-child{grid-column:1/-1}
+  .x-fb{flex-direction:column;gap:8px}
+}
+/*/X*/
+</style></head><body>
+<div class="x-top">
+<div class="hero">
+  <img class="bg" src="photos/kestrel-hero.jpg" alt="">
+  <div class="shade"></div>
+  <header class="nav">
+    <a class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M3 14l9-8 9 8M7 18l5-4.5 5 4.5"/></svg></span><span><b>KESTREL</b><small>Roofing &amp; Exteriors</small></span></a>
+    <nav class="links"><a>Roofing</a><a>Siding</a><a>Eavestroughs</a><a>Our work</a><a>About</a></nav>
+    <div class="right"><a class="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>(905) 555-0188</a><a class="btn sm amber">Free inspection</a><span class="mbar"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+  </header>
+  <div class="content">
+    <div class="copy">
+      <span class="eyebrow"><i></i>Now booking winter repairs &amp; spring installs</span>
+      <h1>Roofs built for <span>Niagara</span> winters.</h1>
+      <p>Replacements, repairs and inspections from a local crew. Book a free inspection online in under a minute and get a written quote within 48 hours.</p>
+      <div class="ctas"><a class="btn amber">Book a free inspection<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost">See recent projects</a></div>
+      <ul class="trust"><li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Licensed &amp; insured</li><li><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Written warranty</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No-pressure quotes</li></ul>
+    </div>
+    <aside class="book">
+      <div class="bhead"><b>Free roof inspection</b><span>STEP 1 OF 2</span></div>
+      <label>What do you need?</label>
+      <div class="seg"><span class="on">Repair</span><span>Replacement</span><span>Not sure</span></div>
+      <label>Pick a day</label>
+      <div class="days"><span>Tue<b>8</b></span><span class="on">Wed<b>9</b></span><span>Thu<b>10</b></span><span>Fri<b>11</b></span></div>
+      <div class="field"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Street address</div>
+      <a class="btn amber">Check available times</a>
+      <small>Takes about 30 seconds · No obligation</small>
+    </aside>
+  </div>
+  <div class="strip">
+    <div class="svc"><img src="photos/kestrel-2.jpg" alt=""><div><b>Roof replacement</b><span>Asphalt, metal &amp; flat roofs</span></div></div>
+    <div class="svc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.5 3-7 6-11z"/></svg></span><div><b>Leak &amp; storm repair</b><span>Fast, same-week visits</span></div></div>
+    <div class="svc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9.7h16M4 14.3h16"/></svg></span><div><b>Siding</b><span>Vinyl, fibre cement</span></div></div>
+    <div class="svc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18l-2 4H5zM7 11v9M7 20h4"/></svg></span><div><b>Eavestroughs</b><span>Seamless &amp; guards</span></div></div>
+  </div>
+</div>
+</div>
+<main class="x" style="--x-bg:#0A0F16;--x-bg2:#0F1620;--x-fbg:#070B10;--x-ink:#F5F2EC;--x-mute:#B3BBC6;--x-acc:#F4A53B;--x-on:#1A1206;--x-card:#121A25;--x-line:#FFFFFF1A;--x-line2:#FFFFFF33;--x-tint:#F4A53B1F;--fd:Archivo;--fb:Inter;--dw:900;--tt:uppercase;--ls:-.025em;--lh:.95;--h2:76px;--h2m:44px;--h3:42px;--h3m:28px;--h3s:30px;--hst:84px;--hstm:44px;--r:18px;--r2:24px;--ri:12px;--br:14px;--rf:12px;--em:normal"><section class="x-sec alt tight"><div class="x-in"><div class="x-feat"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Licensed &amp; insured</b><span>Fully covered crews on every job.</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></i><b>Written estimates</b><span>Itemized and in plain language, before any work starts.</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>Workmanship warranty</b><span>We stand behind every roof we install.</span></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></i><b>Clean site, every day</b><span>A magnetic sweep for nails before we leave.</span></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">What we do</span><h2 class="x-h2">Roofs, gutters and <em>everything above the door.</em></h2></div><p class="x-lead">From a single leak to a full tear-off, one crew handles it from the first visit to the final sweep.</p></div><div class="x-rows"><div class="x-row"><span class="n">01</span><h3>Roof replacement</h3><p>Asphalt, metal and low-slope roofs with new underlayment, flashing and vents.</p><div class="ph"><img src="photos/kestrel-hero.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div></div><div class="x-row"><span class="n">02</span><h3>Leaks &amp; repairs</h3><p>Missing shingles, worn flashing and storm damage, found and fixed fast.</p><div class="ph"><img src="photos/kestrel-2.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div></div><div class="x-row"><span class="n">03</span><h3>Eavestroughs</h3><p>Seamless gutters, guards and downspouts that keep water away from your walls.</p><div class="ph"><img src="photos/kestrel-3.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div></div><div class="x-row"><span class="n">04</span><h3>Siding &amp; soffit</h3><p>Vinyl, fibre cement and aluminum, measured and fitted to your home.</p><div class="ph"><img src="photos/kestrel-5.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-split"><div class="x-ph"><div class="im"><img src="photos/kestrel-4.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="x-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></i><div><b>Inspection report</b><span>Photos sent to your phone</span></div></div></div><div><span class="x-eye">Why Kestrel</span><h2 class="x-h2">Built for <em>Niagara winters.</em></h2><p class="x-lead">Ice, wind and lake-effect snow are hard on a roof. We install for the weather we actually get, and show you what we found before we quote.</p><ul class="x-check"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Photos of every slope before we quote</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ice and water shield where it matters</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One project lead from estimate to clean-up</span></li></ul><a class="x-btn">Book a free inspection<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section><section class="x-band"><div class="x-in"><div><h2>Storm damage?<br>We'll come <em>take a look.</em></h2><p>Tarping and emergency repairs to keep the weather out while we plan the proper fix.</p></div><div class="act"><span class="x-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(905) 555-0188</span><a class="x-btn">Request a visit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">How it works</span><h2 class="x-h2">Four steps. <em>No surprises.</em></h2></div><p class="x-lead">You always know what is happening on your roof, and when.</p></div><div class="x-steps" style="--n:4"><div class="x-step"><span class="n">01</span><h3>Free inspection</h3><p>We walk the roof, check the attic and take photos you can see.</p></div><div class="x-step"><span class="n">02</span><h3>Written estimate</h3><p>A clear, itemized quote with options, usually within two days.</p></div><div class="x-step"><span class="n">03</span><h3>Install day</h3><p>Most homes are done in one to two days, with the yard protected.</p></div><div class="x-step"><span class="n">04</span><h3>Final walkthrough</h3><p>We check every detail with you and leave the site spotless.</p></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-head"><div><span class="x-eye">Recent work</span><h2 class="x-h2">Done right, <em>top to bottom.</em></h2></div><p class="x-lead">A few of the homes we've worked on this year.</p></div><div class="x-gal"><div class="w t"><img src="photos/kestrel-hero.jpg" alt="" loading="lazy" style="object-position:50% 40%"></div><div class=""><img src="photos/kestrel-4.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class=""><img src="photos/kestrel-2.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="w"><img src="photos/kestrel-5.jpg" alt="" loading="lazy" style="object-position:50% 60%"></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-faq"><div><span class="x-eye">Questions</span><h2 class="x-h2">Good to <em>know.</em></h2><p class="x-lead">Still wondering about something? Text us a photo of your roof and ask.</p></div><div><div class="x-q is-on"><b>Do I need a new roof or just a repair?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></i></b><p>We'll tell you honestly. If a repair will buy you years, we'll quote the repair first.</p></div><div class="x-q"><b>Do you work in the winter?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div><div class="x-q"><b>Will you help with an insurance claim?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div><div class="x-q"><b>What happens to the old roof?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-form"><div><span class="x-eye">Free estimate</span><h2 class="x-h2">Tell us about <em>your roof.</em></h2><p class="x-lead">Send a few details and we'll text you back to book a time that suits you.</p></div><div class="x-fc"><h3>Request a free estimate</h3><p>Takes about a minute.</p><div class="x-fl"><label>Name<span class="in">Alex P.</span></label><label>Phone<span class="in">(905) 555-0142</span></label><label class="w">Address<span class="in x-mt">Street and town</span></label><label class="w">What do you need?<span class="in sel">Roof repair</span></label></div><a class="x-btn">Request my estimate<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>We reply by text, usually the same day.</small></div></div></div></section><footer class="x-foot"><div class="x-in"><div class="x-fg"><div><div class="x-fn">KESTREL<small>Roofing &amp; Exteriors</small></div><p>Roofs, eavestroughs and siding for homes across Niagara.</p></div><div><b>Services</b><span>Roof replacement</span><span>Leaks &amp; repairs</span><span>Eavestroughs</span><span>Siding &amp; soffit</span></div><div><b>Company</b><span>About us</span><span>Our work</span><span>Financing</span><span>Careers</span></div><div><b>Contact</b><span>(905) 555-0188</span><span>Mon to Sat, 7 AM to 6 PM</span><span>Serving all of Niagara</span></div></div><div class="x-big" aria-hidden="true">KESTREL</div><div class="x-fb"><span>© 2026 KESTREL. Design concept, made-up business.</span><span>Website by Barnett Marketing</span></div></div></footer></main>
+<a class="bm-pill" href="../websites.html" hidden><b>Design concept</b><span>Made-up business · website by Barnett Marketing</span><i>Back</i></a>
+<style>.bm-pill{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:rgba(9,13,21,.88);color:#fff;font:500 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bm-pill b{font-weight:600}.bm-pill span{color:#B9C2D3}.bm-pill i{font-style:normal;font-weight:600;padding:7px 14px;border-radius:999px;background:#397BFF}
+@media(max-width:600px){.bm-pill span{display:none}}</style>
+<script>if(window.top===window.self)document.querySelector('.bm-pill').hidden=false;else addEventListener('load',function(){setTimeout(function(){parent.postMessage({bm:'design',h:document.documentElement.scrollHeight},'*')},150)})</script>
+</body></html>

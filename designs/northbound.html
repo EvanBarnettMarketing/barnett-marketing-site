@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northbound Strength Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--txt:#F4F4EF;--mute:#A3A39C;--lime:#D6FF3D;--card:#151517;--line:#FFFFFF1C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+.page{position:relative;height:var(--vh);min-height:700px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(900px 600px at 78% 30%,#D6FF3D14,transparent 60%),var(--bg)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#FFFFFF08 1px,transparent 1px),linear-gradient(90deg,#FFFFFF08 1px,transparent 1px);background-size:72px 72px;mask:linear-gradient(90deg,#000 0%,transparent 60%)}
+.nav{position:relative;z-index:3;display:flex;align-items:center;gap:40px;padding:26px 64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mk{width:40px;height:40px;border-radius:50%;background:var(--lime);color:#0B0B0C;display:grid;place-items:center}
+.logo .mk svg{width:22px;height:22px;stroke-width:2.8}
+.logo b{font:400 25px/1 Anton;letter-spacing:.04em}
+.logo small{display:block;font:600 10.5px/1 'Space Grotesk';letter-spacing:.28em;color:var(--mute);margin-top:5px}
+.links{display:flex;gap:34px;margin-left:auto;font:500 15px 'Space Grotesk';color:#DADAD3}
+.right{display:flex;align-items:center;gap:22px;font:500 15px 'Space Grotesk'}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:700 16px 'Space Grotesk';white-space:nowrap}
+.btn.sm{height:46px;padding:0 22px;font-size:15px}
+.lime{background:var(--lime);color:#0B0B0C;box-shadow:0 14px 40px -12px #D6FF3D88}
+.ghost{border:1.5px solid #FFFFFF3D;color:#fff}
+.mbar{display:none}
+.hero{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;padding:6px 64px 0;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font:600 13px 'Space Grotesk';letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.tag i{width:28px;height:2px;background:var(--lime)}
+h1{font:400 144px/.9 Anton;letter-spacing:.005em;text-transform:uppercase;margin:24px 0 26px}
+h1 .o{color:transparent;-webkit-text-stroke:2px #F4F4EF}
+h1 .l{color:var(--lime)}
+.copy p{font-size:19px;line-height:1.6;color:#C9C9C2;max-width:540px}
+.ctas{display:flex;gap:14px;margin-top:32px}
+.feats{display:flex;gap:30px;margin-top:34px;list-style:none;font:500 14.5px 'Space Grotesk';color:#DADAD3}
+.feats li{display:flex;align-items:center;gap:9px}
+.feats svg{color:var(--lime)}
+.visual{position:relative;height:640px}
+.photo{position:absolute;right:0;top:0;width:88%;height:100%;border-radius:32px;overflow:hidden;box-shadow:0 50px 100px -40px #000}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:58% 30%;filter:grayscale(1) contrast(1.12) brightness(.92)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0B0B0CCC)}
+.photo .cap{position:absolute;right:24px;bottom:22px;z-index:2;font:600 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#E8E8E2}
+.badge{position:absolute;right:-18px;top:46px;width:132px;height:132px;border-radius:50%;background:var(--lime);color:#0B0B0C;display:grid;place-items:center;text-align:center;font:400 22px/1 Anton;text-transform:uppercase;transform:rotate(10deg);box-shadow:0 20px 40px -14px #000;z-index:3}
+.badge small{display:block;font:700 10.5px/1.3 'Space Grotesk';letter-spacing:.12em;margin-top:6px}
+.sched{position:absolute;left:0;bottom:44px;width:330px;background:#151517F2;border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(16px);box-shadow:0 40px 80px -30px #000;z-index:3}
+.sched h3{display:flex;justify-content:space-between;align-items:center;font:700 16px 'Space Grotesk';margin-bottom:12px}
+.sched h3 span{font:600 12px 'Space Grotesk';color:var(--lime);letter-spacing:.08em}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row time{width:68px;font:700 14px 'Space Grotesk'}
+.row div{flex:1}
+.row b{display:block;font:600 14px Inter}
+.row small{display:block;font-size:12.5px;color:var(--mute)}
+.row .bk{height:32px;padding:0 14px;border-radius:999px;background:#FFFFFF14;font:700 12.5px 'Space Grotesk';display:grid;place-items:center}
+.row .bk.on{background:var(--lime);color:#0B0B0C}
+.mini{position:absolute;left:30px;top:30px;width:190px;height:136px;border-radius:20px;overflow:hidden;border:4px solid var(--bg);box-shadow:0 30px 60px -20px #000;z-index:3}
+.mini img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.mini span{position:absolute;left:10px;bottom:9px;font:700 11.5px 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase;background:#0B0B0CCC;padding:4px 8px;border-radius:6px}
+.marq{position:relative;z-index:2;margin-top:30px;background:var(--lime);color:#0B0B0C;transform:rotate(-1.2deg);margin-left:-20px;margin-right:-20px;padding:16px 0;white-space:nowrap;overflow:hidden;font:400 30px/1 Anton;letter-spacing:.04em;text-transform:uppercase}
+.marq span{display:inline-flex;align-items:center;gap:28px;padding-left:28px}
+.marq i{font-style:normal;font-size:22px}
+@media(max-width:600px){
+  .nav{padding:18px 20px;gap:10px}.links,.right a{display:none}.right{margin-left:auto}
+  .mbar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #FFFFFF33}
+  .logo b{font-size:21px}.logo .mk{width:36px;height:36px}
+  .hero{display:flex;flex-direction:column-reverse;padding:0 20px;gap:22px;justify-content:flex-end}
+  .visual{height:250px;width:100%}
+  .photo{width:100%}
+  .badge{width:96px;height:96px;font-size:16px;right:10px;top:-14px}.badge small{font-size:8.5px}
+  .sched,.mini{display:none}
+  h1{font-size:70px;margin:14px 0 14px}
+  .tag{font-size:11.5px}
+  .copy p{font-size:16px}
+  .ctas{flex-direction:column;gap:10px;margin-top:20px}.btn{width:100%;height:54px}
+  .feats{display:none}
+  .marq{font-size:22px;padding:12px 0;margin-top:auto;margin-bottom:24px}
+}
+
+/*X*/
+:root{--vh:900px}
+html,body{height:auto!important;overflow:visible!important;overflow-x:hidden!important}
+.x-top{position:relative;height:var(--vh);min-height:0!important;overflow:hidden}
+.x{--x-hi:var(--x-acc);--em:italic;font-family:var(--fb);color:var(--x-ink);background:var(--x-bg);-webkit-font-smoothing:antialiased}
+:where(.x) *{box-sizing:border-box;margin:0;padding:0}
+:where(.x) a{color:inherit;text-decoration:none}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.x img{display:block;width:100%;height:100%;object-fit:cover}
+.x-sec{padding:128px 64px;background:var(--x-bg);position:relative}
+.x-sec.alt{background:var(--x-bg2)}.x-sec.tight{padding-block:52px}
+.x-in{max-width:1312px;margin:0 auto}
+.x-eye{display:inline-flex;align-items:center;gap:12px;font:600 12.5px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--x-hi)}
+.x-eye::before{content:"";width:26px;height:1.5px;background:currentColor}
+.x-h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);margin-top:20px;text-wrap:balance}
+.x em{font-style:var(--em);color:var(--x-hi)}
+.x-lead{font-size:18px;line-height:1.65;color:var(--x-mute);max-width:540px;margin-top:20px}
+.x-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:64px;align-items:end;margin-bottom:64px}
+.x-head .x-lead{margin:0 0 6px auto}
+.x-head.x-c{display:block;text-align:center;max-width:860px;margin:0 auto 64px}
+.x-head.x-c .x-lead{margin:20px auto 0}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:var(--br);background:var(--x-acc);color:var(--x-on);font:600 16px var(--fb);white-space:nowrap}
+.x-btn svg{width:18px;height:18px}
+.x-btn.o{background:none;color:var(--x-ink);box-shadow:inset 0 0 0 1.5px var(--x-line2)}
+/* features strip */
+.x-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.x-feat div{padding:8px 32px;border-left:1px solid var(--x-line)}
+.x-feat div:first-child{border-left:0;padding-left:0}
+.x-feat i{display:grid;place-items:center;width:50px;height:50px;border-radius:var(--ri);background:var(--x-tint);color:var(--x-acc);margin-bottom:20px}
+.x-feat b{display:block;font:600 18px/1.25 var(--fb)}
+.x-feat span{display:block;margin-top:6px;font-size:15px;color:var(--x-mute);line-height:1.55}
+/* service rows */
+.x-rows{border-top:1px solid var(--x-line)}
+.x-row{display:grid;grid-template-columns:80px minmax(0,1.05fr) minmax(0,1fr) 230px;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--x-line)}
+.x-row .n{font:600 14px var(--fb);color:var(--x-hi);letter-spacing:.12em}
+.x-row h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3);line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-row p{color:var(--x-mute);font-size:16.5px;line-height:1.6}
+.x-row .ph{height:132px;border-radius:var(--r);overflow:hidden}
+/* cards */
+.x-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.x-card{display:flex;flex-direction:column;background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden}
+.x-card .ph{aspect-ratio:4/3.1}
+.x-card .bd{display:flex;flex-direction:column;flex:1;padding:30px}
+.x-card .x-ic{width:54px;height:54px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-tint);color:var(--x-acc);margin-bottom:24px}
+.x-card .ic svg{width:24px;height:24px}
+.x-card h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);line-height:1.05;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-card p{margin-top:12px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-card .go{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:8px;font:600 14.5px var(--fb);color:var(--x-hi)}
+.x-card .go svg{width:16px;height:16px}
+/* menu */
+.x-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 88px}
+.x-menu h3{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);letter-spacing:var(--ls);text-transform:var(--tt);padding-bottom:18px;border-bottom:1px solid var(--x-line2);margin-bottom:6px}
+.x-menu h3 small{font:600 12px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute)}
+.x-mi{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;gap:0 14px;align-items:baseline;padding:16px 0}
+.x-mi b{font:600 17.5px var(--fb)}
+.x-mi i{border-bottom:1.5px dotted var(--x-line2);transform:translateY(-5px)}
+.x-mi em{font:600 17.5px var(--fb);font-style:normal;color:var(--x-hi)}
+.x-mi span{grid-column:1/-1;color:var(--x-mute);font-size:15px;margin-top:4px}
+/* split */
+.x-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-split.r .x-ph{order:2}
+.x-ph{position:relative;height:660px}
+.x-ph .im{position:absolute;inset:0;border-radius:var(--r2);overflow:hidden}
+.x-chip{position:absolute;left:-32px;bottom:44px;display:flex;align-items:center;gap:14px;padding:16px 24px 16px 16px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line);box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.x-split.r .x-chip{left:auto;right:-32px}
+.x-chip i{width:48px;height:48px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-acc);color:var(--x-on);flex:none}
+.x-chip b{display:block;font:600 16px/1.3 var(--fb)}
+.x-chip span{font-size:14px;color:var(--x-mute)}
+.x-check{list-style:none;margin:32px 0 40px;display:grid;gap:16px}
+.x-check li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5}
+.x-check svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--x-tint);color:var(--x-acc);stroke-width:2.6}
+/* steps */
+.x-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}
+.x-step{position:relative;padding:36px 32px 38px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line)}
+.x-step .n{display:block;font-family:var(--fd);font-weight:var(--dw);font-size:76px;line-height:1;color:var(--x-hi);letter-spacing:var(--ls)}
+.x-step h3{font:600 20px/1.25 var(--fb);margin-top:28px}
+.x-step p{margin-top:10px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-steps.line{gap:40px}
+.x-steps.line .x-step{background:none;border:0;border-radius:0;border-top:1.5px solid var(--x-line2);padding:36px 0 0}
+.x-steps.line .x-step::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--x-acc);box-shadow:0 0 0 6px var(--x-bg)}
+.x-steps.line .x-step .n{font-size:22px;font-family:var(--fb);font-weight:600;letter-spacing:.1em}
+/* accent band */
+.x-band{padding:100px 64px;background:var(--x-acc);color:var(--x-on);position:relative;overflow:hidden}
+.x-band .x-in{display:flex;align-items:center;justify-content:space-between;gap:56px;position:relative}
+.x-band h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);max-width:860px}
+.x-band h2 em{color:inherit;opacity:.72}
+.x-band p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.86;max-width:580px}
+.x-band .act{display:flex;flex-direction:column;align-items:flex-end;gap:18px;flex:none}
+.x-band .x-btn{background:var(--x-on);color:var(--x-acc)}
+.x-band .x-tel{display:flex;align-items:center;gap:10px;font:700 24px var(--fb)}
+.x-band::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:1.5px solid currentColor;opacity:.14}
+.x-band::after{content:"";position:absolute;right:-40px;top:-80px;width:360px;height:360px;border-radius:50%;border:1.5px solid currentColor;opacity:.12}
+/* gallery */
+.x-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px}
+.x-gal div{border-radius:var(--r);overflow:hidden}
+.x-gal .w{grid-column:span 2}.x-gal .t{grid-row:span 2}
+/* faq */
+.x-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:96px;align-items:start}
+.x-q{border-bottom:1px solid var(--x-line);padding:28px 0}
+.x-q:first-child{border-top:1px solid var(--x-line)}
+.x-q b{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 19px/1.35 var(--fb)}
+.x-q b i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--x-line2);flex:none;color:var(--x-hi)}
+.x-q b i svg{width:16px;height:16px}
+.x-q p{margin-top:14px;color:var(--x-mute);font-size:16.5px;line-height:1.65;max-width:620px}
+.x-q.is-on b i{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+/* area + map */
+.x-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:96px;align-items:center}
+.x-towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.x-towns span{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--x-line2);font:500 15.5px var(--fb)}
+.x-towns svg{width:16px;height:16px;color:var(--x-hi)}
+.x-map{position:relative;border-radius:var(--r2);overflow:hidden;background:var(--x-card);border:1px solid var(--x-line)}
+.x-map svg{display:block;width:100%;height:auto;stroke:none}
+/* hours */
+.x-hrs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.x-tbl{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);padding:14px 36px}
+.x-tbl div{display:flex;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--x-line);font-size:17px}
+.x-tbl div:last-child{border:0}
+.x-tbl b{font-weight:600}.x-tbl span{color:var(--x-mute)}.x-tbl span.is-on{color:var(--x-hi);font-weight:600}
+.x-loc{position:relative;border-radius:var(--r);overflow:hidden;min-height:400px;background:var(--x-card);border:1px solid var(--x-line)}
+.x-loc svg.mp{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.x-lc{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:var(--r);background:var(--x-bg);border:1px solid var(--x-line);box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.x-lc b{display:block;font:600 17px var(--fb)}.x-lc span{font-size:14.5px;color:var(--x-mute)}
+.x-lc .x-btn{height:48px;padding:0 20px;font-size:15px}
+/* booking / estimate form */
+.x-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-fc{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r2);padding:42px;box-shadow:0 50px 90px -60px rgba(0,0,0,.6)}
+.x-fc h3{font:600 24px/1.2 var(--fb)}
+.x-fc>p{color:var(--x-mute);font-size:15.5px;margin-top:8px}
+.x-fl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.x-fl label{display:flex;flex-direction:column;gap:8px;font:600 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--x-mute)}
+.x-fl label.w{grid-column:1/-1}
+.x-fl .in{height:56px;border-radius:var(--rf);border:1px solid var(--x-line2);background:var(--x-bg);display:flex;align-items:center;padding:0 18px;font:500 16px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .in.x-mt{color:var(--x-mute)}
+.x-fl .in.sel{justify-content:space-between}
+.x-fl .in.sel::after{content:"";width:8px;height:8px;border-right:2px solid var(--x-mute);border-bottom:2px solid var(--x-mute);transform:rotate(45deg) translateY(-3px)}
+.x-fl .chs{display:flex;flex-wrap:wrap;gap:8px}
+.x-fl .chs span{height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--rf);border:1px solid var(--x-line2);font:600 15px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .chs span.is-on{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+.x-fc .x-btn{width:100%;margin-top:24px}
+.x-fc small{display:block;text-align:center;margin-top:14px;color:var(--x-mute);font-size:13.5px}
+/* statement */
+.x-st{padding:150px 64px;text-align:center;background:var(--x-bg)}
+.x-st p{font-family:var(--fd);font-weight:var(--dw);font-size:var(--hst);line-height:1.02;letter-spacing:var(--ls);text-transform:var(--tt);max-width:1200px;margin:0 auto;text-wrap:balance}
+.x-st small{display:block;margin:30px auto 0;max-width:620px;font-size:18.5px;line-height:1.6;color:var(--x-mute)}
+/* class schedule */
+.x-sch{border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden;background:var(--x-card)}
+.x-sch table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.x-sch th{font:600 12.5px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute);text-align:left;padding:20px;border-bottom:1px solid var(--x-line)}
+.x-sch td{padding:16px 20px;border-bottom:1px solid var(--x-line);border-left:1px solid var(--x-line);height:68px}
+.x-sch tr:last-child td{border-bottom:0}
+.x-sch td:first-child{border-left:0;font-weight:600;white-space:nowrap}
+.x-sch em{display:inline-block;font:600 13.5px var(--fb);padding:7px 11px;border-radius:8px;background:var(--x-tint);color:var(--x-hi)}
+.x-sch em.b{background:var(--x-acc);color:var(--x-on)}
+/* footer */
+.x-foot{padding:96px 64px 36px;background:var(--x-fbg);color:var(--x-ink);overflow:hidden}
+.x-fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:56px}
+.x-fn{font-family:var(--fd);font-weight:var(--dw);font-size:42px;line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-fn small{display:block;font:600 11px var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--x-mute);margin-top:10px}
+.x-fg p{color:var(--x-mute);margin-top:20px;font-size:15.5px;line-height:1.6;max-width:330px}
+.x-fg b{display:block;font:600 12px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--x-mute);margin-bottom:18px}
+.x-fg a,.x-fg span{display:block;padding:5px 0;font-size:15.5px}
+.x-big{font-family:var(--fd);font-weight:var(--dw);font-size:var(--big,min(17vw,250px));line-height:.8;letter-spacing:var(--ls);text-transform:var(--tt);margin-top:80px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--x-line2);text-align:center}
+.x-foot.dk{--x-ink:#F6F1EC;--x-mute:#FFFFFF9E;--x-line:#FFFFFF1F;--x-line2:#FFFFFF3D}
+.x-fb{display:flex;justify-content:space-between;margin-top:64px;padding-top:24px;border-top:1px solid var(--x-line);font-size:13.5px;color:var(--x-mute)}
+@media(max-width:700px){
+  :root{--vh:844px}
+  .x-top{height:auto;min-height:var(--vh)}
+  .x-top>.page{height:auto;min-height:var(--vh)}
+  .x-sec{padding:84px 20px}.x-sec.tight{padding-block:40px}
+  .x-h2{font-size:var(--h2m)}
+  .x-head,.x-split,.x-faq,.x-area,.x-form,.x-hrs,.x-menu{grid-template-columns:minmax(0,1fr);gap:36px}
+  .x-head{margin-bottom:40px}.x-head .x-lead{margin:0}
+  .x-feat{grid-template-columns:1fr 1fr;gap:28px 16px}.x-feat div,.x-feat div:first-child{padding:0;border:0}
+  .x-row{grid-template-columns:44px minmax(0,1fr);gap:8px 12px;padding:24px 0}.x-row p{grid-column:2}.x-row .ph{display:none}
+  .x-row h3{font-size:var(--h3m)}
+  .x-cards{grid-template-columns:minmax(0,1fr)}
+  .x-split.r .x-ph{order:0}.x-ph{height:400px}.x-chip,.x-split.r .x-chip{left:14px;right:auto;bottom:14px}
+  .x-steps{grid-template-columns:minmax(0,1fr)}.x-steps.line{gap:36px}
+  .x-band{padding:72px 20px}.x-band .x-in{flex-direction:column;align-items:flex-start;gap:32px}.x-band h2{font-size:var(--h2m)}.x-band .act{align-items:flex-start}
+  .x-gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:10px}
+  .x-st{padding:100px 22px}.x-st p{font-size:var(--hstm)}
+  .x-sch{overflow-x:auto}.x-sch table{min-width:760px}
+  .x-fc{padding:24px}.x-fl{grid-template-columns:minmax(0,1fr)}
+  .x-tbl{padding:6px 20px}
+  .x-foot{padding:72px 20px 28px}.x-fg{grid-template-columns:1fr 1fr;gap:36px}.x-fg>div:first-child{grid-column:1/-1}
+  .x-fb{flex-direction:column;gap:8px}
+}
+/*/X*/
+</style></head><body>
+<div class="x-top">
+<div class="page">
+  <div class="grid"></div>
+  <header class="nav">
+    <a class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span><b>NORTHBOUND</b><small>STRENGTH CO.</small></span></a>
+    <nav class="links"><a>Programs</a><a>Schedule</a><a>Coaches</a><a>Pricing</a></nav>
+    <div class="right"><a>Member login</a><a class="btn sm lime">Free intro</a><span class="mbar"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span></div>
+  </header>
+  <div class="hero">
+    <div class="copy">
+      <span class="tag"><i></i>Coached small-group strength</span>
+      <h1>Stronger<br><span class="o">every</span><br><span class="l">week.</span></h1>
+      <p>Coached strength classes for real people with busy lives. Every session is planned, every lift is coached, and your first one is on us.</p>
+      <div class="ctas"><a class="btn lime">Book your free intro<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost">See the schedule</a></div>
+      <ul class="feats"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Coached every session</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>45-minute classes</li><li><svg viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 00-8 0v1M12 11a3 3 0 100-6 3 3 0 000 6z"/></svg>All levels welcome</li></ul>
+    </div>
+    <div class="visual">
+      <div class="photo"><img src="photos/north-hero.jpg" alt=""><span class="cap">Barbell Club · 5:30 PM</span></div>
+      <div class="badge"><div>First<br>session<br>free<small>NO CONTRACT</small></div></div>
+      <div class="mini"><img src="photos/north-2.jpg" alt=""><span>Personal training</span></div>
+      <div class="sched">
+        <h3>Today's classes <span>TUE</span></h3>
+        <div class="row"><time>6:00 AM</time><div><b>Strength Foundations</b><small>4 spots left</small></div><span class="bk">Book</span></div>
+        <div class="row"><time>12:15 PM</time><div><b>Express 30</b><small>2 spots left</small></div><span class="bk on">Book</span></div>
+        <div class="row"><time>5:30 PM</time><div><b>Barbell Club</b><small>Full · join waitlist</small></div><span class="bk">Waitlist</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq"><span>Strength <i>✦</i> Conditioning <i>✦</i> Mobility <i>✦</i> Personal training <i>✦</i> Nutrition coaching <i>✦</i> Strength <i>✦</i> Conditioning <i>✦</i> Mobility <i>✦</i></span></div>
+</div>
+</div>
+<main class="x" style="--x-bg:#0B0B0C;--x-bg2:#111113;--x-fbg:#070708;--x-ink:#F4F4EF;--x-mute:#A8A8A0;--x-acc:#D6FF3D;--x-on:#0B0B0C;--x-card:#151517;--x-line:#FFFFFF1C;--x-line2:#FFFFFF33;--x-tint:#D6FF3D1A;--fd:Anton;--fb:'Space Grotesk';--dw:400;--tt:uppercase;--ls:.005em;--lh:.92;--h2:104px;--h2m:58px;--h3:54px;--h3m:34px;--h3s:38px;--hst:128px;--hstm:62px;--r:20px;--r2:26px;--ri:50%;--br:999px;--rf:12px;--em:normal"><section class="x-st "><p>Show up. Get coached.<br><em>Get stronger.</em></p><small>Coached strength training for real schedules, in a gym that feels like a team.</small></section><section class="x-sec alt"><div class="x-in"><div class="x-head"><div><span class="x-eye">Programs</span><h2 class="x-h2">Find your <em>way in.</em></h2></div><p class="x-lead">Every program starts with a free intro session, so we can match you with the right coach and plan.</p></div><div class="x-cards"><article class="x-card"><div class="ph"><img src="photos/north-4.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="bd"><h3>Personal training</h3><p>One-on-one coaching built around your goals, your body and your week.</p><span class="go">Learn more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article><article class="x-card"><div class="ph"><img src="photos/north-5.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="bd"><h3>Strength club</h3><p>Small-group barbell sessions with a coach and a written plan.</p><span class="go">Learn more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article><article class="x-card"><div class="ph"><img src="photos/north-6.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="bd"><h3>Conditioning</h3><p>Sleds, ropes and intervals. Fast, hard and fun, and it builds your engine.</p><span class="go">Learn more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></article></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">This week</span><h2 class="x-h2">Class <em>schedule.</em></h2></div><p class="x-lead">Book any class from the app. Spots are capped so your coach can see everyone.</p></div><div class="x-sch"><table><tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr><tr><td>6:00 AM</td><td><em>Strength</em></td><td><em>Conditioning</em></td><td><em>Strength</em></td><td><em>Conditioning</em></td><td><em>Strength</em></td><td></td></tr><tr><td>9:00 AM</td><td></td><td><em>Mobility</em></td><td></td><td><em>Mobility</em></td><td></td><td><em class=b>Strength</em></td></tr><tr><td>12:00 PM</td><td><em>Express</em></td><td></td><td><em>Express</em></td><td></td><td><em>Express</em></td><td></td></tr><tr><td>5:30 PM</td><td><em>Strength</em></td><td><em>Strength</em></td><td><em>Conditioning</em></td><td><em>Strength</em></td><td><em>Conditioning</em></td><td></td></tr><tr><td>7:00 PM</td><td><em>Conditioning</em></td><td><em>Women's strength</em></td><td><em>Strength</em></td><td><em>Women's strength</em></td><td></td><td></td></tr></table></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-split r"><div class="x-ph"><div class="im"><img src="photos/north-7.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="x-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></i><div><b>Today: back squat</b><span>5 sets of 5, plan ready</span></div></div></div><div><span class="x-eye">Coaching</span><h2 class="x-h2">A plan for <em>every session.</em></h2><p class="x-lead">No guessing what to do when you walk in. Your coach writes your program, tracks your lifts and adjusts as you get stronger.</p><ul class="x-check"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Written program in the app</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Form checks every session</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Progress reviewed with you every month</span></li></ul><a class="x-btn">Book a free intro<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">Start here</span><h2 class="x-h2">Three steps to <em>day one.</em></h2></div></div><div class="x-steps line" style="--n:3"><div class="x-step"><span class="n">01</span><h3>Book a free intro</h3><p>Pick a time online. It takes less than a minute.</p></div><div class="x-step"><span class="n">02</span><h3>Meet your coach</h3><p>Talk goals, move a little and get a plan that fits.</p></div><div class="x-step"><span class="n">03</span><h3>Start training</h3><p>Show up, follow the plan and watch your numbers climb.</p></div></div></div></section><section class="x-band"><div class="x-in"><div><h2>Your first session<br><em>is on us.</em></h2><p>Come see the gym, meet a coach and try a workout. No pressure and nothing to sign on day one.</p></div><div class="act"><a class="x-btn">Claim a free intro<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section><section class="x-sec "><div class="x-in"><div class="x-faq"><div><span class="x-eye">FAQ</span><h2 class="x-h2">Before you <em>come in.</em></h2><p class="x-lead">Anything else? Send us a DM and a coach will answer.</p></div><div><div class="x-q is-on"><b>I've never lifted. Is this for me?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></i></b><p>Yes. Plenty of members started as complete beginners. Your coach starts you exactly where you are.</p></div><div class="x-q"><b>Do I need to sign a contract?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div><div class="x-q"><b>How big are the classes?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div><div class="x-q"><b>Can I train on my own too?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div></div></div></div></section><footer class="x-foot"><div class="x-in"><div class="x-fg"><div><div class="x-fn">NORTHBOUND<small>Strength Co.</small></div><p>Coached strength and conditioning. Open early, open late.</p></div><div><b>Train</b><span>Personal training</span><span>Strength club</span><span>Conditioning</span><span>Open gym</span></div><div><b>Gym</b><span>Coaches</span><span>Schedule</span><span>Memberships</span><span>FAQ</span></div><div><b>Visit</b><span>Mon to Fri, 5 AM to 9 PM</span><span>Sat, 8 AM to 2 PM</span><span>DM @northbound</span></div></div><div class="x-big" aria-hidden="true" style="--big:min(17vw,236px)">NORTHBOUND</div><div class="x-fb"><span>© 2026 NORTHBOUND. Design concept, made-up business.</span><span>Website by Barnett Marketing</span></div></div></footer></main>
+<a class="bm-pill" href="../websites.html" hidden><b>Design concept</b><span>Made-up business · website by Barnett Marketing</span><i>Back</i></a>
+<style>.bm-pill{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:rgba(9,13,21,.88);color:#fff;font:500 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bm-pill b{font-weight:600}.bm-pill span{color:#B9C2D3}.bm-pill i{font-style:normal;font-weight:600;padding:7px 14px;border-radius:999px;background:#397BFF}
+@media(max-width:600px){.bm-pill span{display:none}}</style>
+<script>if(window.top===window.self)document.querySelector('.bm-pill').hidden=false;else addEventListener('load',function(){setTimeout(function(){parent.postMessage({bm:'design',h:document.documentElement.scrollHeight},'*')},150)})</script>
+</body></html>

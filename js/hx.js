@@ -3,6 +3,7 @@
 // Animations play for every visitor (Evan's call, Dec 3).
 import { buildAll } from './ip17.js';
 import { LOGO } from './logo-path.js';
+import { FILL } from './logo-fill.js';
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -11,14 +12,16 @@ buildAll();
 
 const hero = $('top'), opn = $('opn'), box = $('opnbox'), canvas = $('opngl'), navlogo = $('navlogo');
 
-/* ---------- opening: the logo spins in, its arrow shoots through it, then it flies into the nav ---------- */
+/* ---------- opening: the logo spins in solid (no arrow yet), the arrow shoots through and carves its own gap, then it flies into the nav ---------- */
 // The SVG overlay uses the same view box as the flat 3D logo in the opening box, so the arrow lines up with the mark.
 const VB = '-40.65 -31.15 361.3 255.3';
 const ARROW = 'M-170 211.4 L0 120.7 L59.3 84 L146.7 146.3 L235.7 61';   // through the zig-zag gap, ending at the arrow tip
 const TRAIL = [[.5, 22, '.12', 'url(#oaG)', 'url(#oaB)'], [.34, 9, '.55', 'url(#oaG)', ''], [.16, 6, '1', 'url(#oaG)', ''], [.05, 3, '1', '#fff', '']];
 if (hero && opn){
   const d = LOGO.map(f => { let s = 'M' + f[0] + ' ' + f[1]; for (let i = 2; i < f.length; i += 2) s += 'L' + f[i] + ' ' + f[i + 1]; return s + 'Z'; }).join('');
-  $('opnv').innerHTML = `<svg viewBox="${VB}" aria-hidden="true"><defs><linearGradient id="opg" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#2F55FF"/><stop offset=".5" stop-color="#6A3DFF"/><stop offset="1" stop-color="#B04BFF"/></linearGradient></defs><path d="${d}" fill="url(#opg)"/></svg>`;
+  const fd = f => { let s = 'M' + f[0] + ' ' + f[1]; for (let i = 2; i < f.length; i += 2) s += 'L' + f[i] + ' ' + f[i + 1]; return s + 'Z'; };
+  $('opnv').innerHTML = `<svg viewBox="${VB}" aria-hidden="true"><defs><linearGradient id="opg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="98"><stop offset="0" stop-color="#2F55FF"/><stop offset=".5" stop-color="#6A3DFF"/><stop offset="1" stop-color="#B04BFF"/></linearGradient></defs><g fill="url(#opg)"><path d="${d}"/>${FILL.map(f => `<path class="fs" data-t="${f.t}" d="${fd(f.p)}"/>`).join('')}</g></svg>`;
+  const fs = [...$('opnv').querySelectorAll('.fs')];
   box.insertAdjacentHTML('beforeend', `<svg class="opna" id="opna" viewBox="${VB}" aria-hidden="true"><defs>
     <linearGradient id="oaG" gradientUnits="userSpaceOnUse" x1="-170" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#7FB2FF"/><stop offset=".45" stop-color="#397BFF"/><stop offset="1" stop-color="#8A4DFF"/></linearGradient>
     <filter id="oaB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
@@ -31,7 +34,10 @@ if (hero && opn){
     trs.forEach((el, i) => { const len = TRAIL[i][0], vis = Math.min(len, p); el.setAttribute('stroke-dasharray', `${vis} 3`); el.setAttribute('stroke-dashoffset', String(vis - p)); });
     const L = Math.max(.001, p) * gl0, q = guide.getPointAtLength(L), r = guide.getPointAtLength(Math.max(0, L - 2));
     hdg.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI})`);
+    carve(p);
   }
+  // the arrow cuts its own gap: fill slices behind the head disappear (3D logo and vector stand-in)
+  function carve(p){ if (gl) gl.carve(p); fs.forEach(el => { el.style.visibility = +el.dataset.t > p ? '' : 'hidden'; }); }
   function shoot(ms){
     return new Promise(res => {
       const t0 = performance.now(); hd.setAttribute('opacity', '1'); oa.style.visibility = 'visible';
@@ -39,12 +45,12 @@ if (hero && opn){
       requestAnimationFrame(tick);
     });
   }
-  function resetArrow(){ oa.getAnimations({subtree: true}).forEach(a => a.cancel()); trs.forEach(el => el.setAttribute('stroke-dasharray', '0 3')); hd.setAttribute('opacity', '0'); oa.style.visibility = 'hidden'; }
+  function resetArrow(){ carve(-1); oa.getAnimations({subtree: true}).forEach(a => a.cancel()); trs.forEach(el => el.setAttribute('stroke-dasharray', '0 3')); hd.setAttribute('opacity', '0'); oa.style.visibility = 'hidden'; }
   let gl = null, run = 0;
   const glReady = (async () => {
     try {
       const {createLogo3D} = await import('./logo3d.js');
-      gl = createLogo3D(canvas, {fill: .8, maxDpr: Math.min(window.devicePixelRatio || 1, 2)});
+      gl = createLogo3D(canvas, {fill: .8, carve: true, maxDpr: Math.min(window.devicePixelRatio || 1, 3)});
       gl.renderAt(0); box.classList.add('gl');
     } catch (e){ gl = null; box.classList.remove('gl'); }
   })();
@@ -110,7 +116,8 @@ const cd = $('hxcd');
 if (cd){
   let raf = 0;
   const step = () => { raf = 0; const p = clamp(scrollY / (innerHeight * .55), 0, 1), e = 1 - Math.pow(1 - p, 2);
-    cd.style.setProperty('--tilt', (14 * (1 - e)).toFixed(2) + 'deg'); cd.style.setProperty('--sc', (.95 + .05 * e).toFixed(4)); };
+    cd.style.setProperty('--tilt', (14 * (1 - e)).toFixed(2) + 'deg'); cd.style.setProperty('--sc', (.95 + .05 * e).toFixed(4));
+    cd.classList.toggle('flat', e > .995); };   // flat = no transform at all, so the phones re-render pin-sharp
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step); }, {passive: true}); step();
 }
 

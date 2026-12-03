@@ -667,6 +667,7 @@ if (document.getElementById('hlb')){
     dI.src = a.getAttribute('href'); dI.alt = a.querySelector('.hgb img').alt;
     mI.src = a.dataset.m; mI.alt = 'The same homepage on a phone';
     cap.textContent = a.querySelector('.hgc b').textContent;
+    const full = document.getElementById('hlbF'); if (full){ full.hidden = !a.dataset.full; if (a.dataset.full) full.href = a.dataset.full; }
     dlg.showModal();
   }));
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.hlx')) dlg.close(); });

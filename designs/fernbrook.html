@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernbrook Landscapes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F2EEE5;--forest:#1C3A2B;--moss:#5F8A47;--clay:#B5683A;--mute:#5E6B60;--line:#DDD6C7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--forest);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;height:var(--vh)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav{display:flex;align-items:center;gap:44px;padding:24px 56px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mk{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--forest);display:grid;place-items:center}
+.logo .mk svg{width:24px;height:24px}
+.logo b{display:block;font:600 27px/1 'Cormorant Garamond';letter-spacing:.01em}
+.logo small{display:block;font:700 10px/1 Manrope;letter-spacing:.3em;color:var(--mute);margin-top:4px}
+.links{display:flex;gap:34px;margin:0 auto;font:600 14.5px Manrope;color:#33473A}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font:700 15px Manrope;white-space:nowrap}
+.btn.sm{height:46px;padding:0 22px;font-size:14.5px}
+.fo{background:var(--forest);color:var(--cream)}
+.cr{background:var(--cream);color:var(--forest)}
+.gl{border:1px solid #FFFFFF66;color:#fff;background:#FFFFFF1A;backdrop-filter:blur(10px)}
+.panel{position:relative;margin:0 56px;height:calc(var(--vh) - 94px - 128px);border-radius:34px;overflow:hidden}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0F2117E6 0%,#0F211780 32%,#0F211700 62%),linear-gradient(90deg,#0F211799 0%,#0F211700 55%)}
+.pc{position:absolute;left:56px;bottom:52px;z-index:2;color:#fff;max-width:720px}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 12.5px Manrope;letter-spacing:.26em;text-transform:uppercase;color:#E5F0D8}
+.kick::before{content:"";width:30px;height:1.5px;background:#E5F0D8}
+h1{font:500 92px/.92 'Cormorant Garamond';letter-spacing:-.02em;margin:16px 0 18px}
+h1 em{font-style:italic;color:#D8EBC4}
+.pc p{font-size:18px;color:#E6ECE4;max-width:520px}
+.ctas{display:flex;gap:12px;margin-top:28px}
+.side{position:absolute;right:28px;top:28px;z-index:2;width:310px;padding:22px;border-radius:24px;background:#F2EEE5EB;backdrop-filter:blur(16px);box-shadow:0 30px 60px -30px #0008}
+.side small{font:700 11px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--clay)}
+.side b{display:block;font:600 30px/1.05 'Cormorant Garamond';margin:8px 0 14px}
+.side ul{list-style:none;display:flex;flex-direction:column;gap:10px;font:600 14.5px Manrope;color:#33473A}
+.side li{display:flex;align-items:center;gap:10px}
+.side li i{width:28px;height:28px;border-radius:50%;background:#DCE6D1;color:var(--forest);display:grid;place-items:center}
+.side li i svg{width:15px;height:15px}
+.side .btn{width:100%;margin-top:16px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 56px 0}
+.it{display:flex;align-items:center;gap:16px;padding:10px;border-radius:20px;border:1px solid var(--line);background:#FBF9F4}
+.it img{width:96px;height:68px;border-radius:14px;object-fit:cover}
+.it .ic{width:96px;height:68px;border-radius:14px;background:#DCE6D1;display:grid;place-items:center;color:var(--forest)}
+.it .ic svg{width:28px;height:28px}
+.it b{display:block;font:600 22px/1.05 'Cormorant Garamond'}
+.it span{font-size:13.5px;color:var(--mute)}
+.mb{display:none}
+@media(max-width:700px){
+  .nav{padding:16px 20px}.links,.nav .btn{display:none}.mb{display:grid;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--forest);place-items:center}
+  .logo .mk{width:38px;height:38px}.logo b{font-size:24px}
+  .panel{margin:0 12px;height:calc(var(--vh) - 76px - 12px);border-radius:28px}
+  .panel img{object-position:50% 50%}
+  .panel::after{background:linear-gradient(0deg,#0F2117F2 0%,#0F211799 45%,#0F211700 75%)}
+  .pc{left:22px;right:22px;bottom:26px}
+  h1{font-size:54px}
+  .pc p{font-size:15.5px}
+  .ctas{flex-direction:column}.ctas .btn{width:100%}.ctas .gl{display:none}
+  .side{left:14px;right:14px;top:14px;width:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+  .side b{font-size:21px;margin:2px 0 0}.side ul,.side .btn{display:none}
+  .row{display:none}
+}
+
+/*X*/
+:root{--vh:900px}
+html,body{height:auto!important;overflow:visible!important;overflow-x:hidden!important}
+.x-top{position:relative;height:var(--vh);min-height:0!important;overflow:hidden}
+.x{--x-hi:var(--x-acc);--em:italic;font-family:var(--fb);color:var(--x-ink);background:var(--x-bg);-webkit-font-smoothing:antialiased}
+:where(.x) *{box-sizing:border-box;margin:0;padding:0}
+:where(.x) a{color:inherit;text-decoration:none}
+.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.x img{display:block;width:100%;height:100%;object-fit:cover}
+.x-sec{padding:128px 64px;background:var(--x-bg);position:relative}
+.x-sec.alt{background:var(--x-bg2)}.x-sec.tight{padding-block:52px}
+.x-in{max-width:1312px;margin:0 auto}
+.x-eye{display:inline-flex;align-items:center;gap:12px;font:600 12.5px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--x-hi)}
+.x-eye::before{content:"";width:26px;height:1.5px;background:currentColor}
+.x-h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);margin-top:20px;text-wrap:balance}
+.x em{font-style:var(--em);color:var(--x-hi)}
+.x-lead{font-size:18px;line-height:1.65;color:var(--x-mute);max-width:540px;margin-top:20px}
+.x-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:64px;align-items:end;margin-bottom:64px}
+.x-head .x-lead{margin:0 0 6px auto}
+.x-head.x-c{display:block;text-align:center;max-width:860px;margin:0 auto 64px}
+.x-head.x-c .x-lead{margin:20px auto 0}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:var(--br);background:var(--x-acc);color:var(--x-on);font:600 16px var(--fb);white-space:nowrap}
+.x-btn svg{width:18px;height:18px}
+.x-btn.o{background:none;color:var(--x-ink);box-shadow:inset 0 0 0 1.5px var(--x-line2)}
+/* features strip */
+.x-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.x-feat div{padding:8px 32px;border-left:1px solid var(--x-line)}
+.x-feat div:first-child{border-left:0;padding-left:0}
+.x-feat i{display:grid;place-items:center;width:50px;height:50px;border-radius:var(--ri);background:var(--x-tint);color:var(--x-acc);margin-bottom:20px}
+.x-feat b{display:block;font:600 18px/1.25 var(--fb)}
+.x-feat span{display:block;margin-top:6px;font-size:15px;color:var(--x-mute);line-height:1.55}
+/* service rows */
+.x-rows{border-top:1px solid var(--x-line)}
+.x-row{display:grid;grid-template-columns:80px minmax(0,1.05fr) minmax(0,1fr) 230px;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--x-line)}
+.x-row .n{font:600 14px var(--fb);color:var(--x-hi);letter-spacing:.12em}
+.x-row h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3);line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-row p{color:var(--x-mute);font-size:16.5px;line-height:1.6}
+.x-row .ph{height:132px;border-radius:var(--r);overflow:hidden}
+/* cards */
+.x-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.x-card{display:flex;flex-direction:column;background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden}
+.x-card .ph{aspect-ratio:4/3.1}
+.x-card .bd{display:flex;flex-direction:column;flex:1;padding:30px}
+.x-card .x-ic{width:54px;height:54px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-tint);color:var(--x-acc);margin-bottom:24px}
+.x-card .ic svg{width:24px;height:24px}
+.x-card h3{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);line-height:1.05;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-card p{margin-top:12px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-card .go{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:8px;font:600 14.5px var(--fb);color:var(--x-hi)}
+.x-card .go svg{width:16px;height:16px}
+/* menu */
+.x-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 88px}
+.x-menu h3{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--fd);font-weight:var(--dw);font-size:var(--h3s);letter-spacing:var(--ls);text-transform:var(--tt);padding-bottom:18px;border-bottom:1px solid var(--x-line2);margin-bottom:6px}
+.x-menu h3 small{font:600 12px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute)}
+.x-mi{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;gap:0 14px;align-items:baseline;padding:16px 0}
+.x-mi b{font:600 17.5px var(--fb)}
+.x-mi i{border-bottom:1.5px dotted var(--x-line2);transform:translateY(-5px)}
+.x-mi em{font:600 17.5px var(--fb);font-style:normal;color:var(--x-hi)}
+.x-mi span{grid-column:1/-1;color:var(--x-mute);font-size:15px;margin-top:4px}
+/* split */
+.x-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-split.r .x-ph{order:2}
+.x-ph{position:relative;height:660px}
+.x-ph .im{position:absolute;inset:0;border-radius:var(--r2);overflow:hidden}
+.x-chip{position:absolute;left:-32px;bottom:44px;display:flex;align-items:center;gap:14px;padding:16px 24px 16px 16px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line);box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.x-split.r .x-chip{left:auto;right:-32px}
+.x-chip i{width:48px;height:48px;border-radius:var(--ri);display:grid;place-items:center;background:var(--x-acc);color:var(--x-on);flex:none}
+.x-chip b{display:block;font:600 16px/1.3 var(--fb)}
+.x-chip span{font-size:14px;color:var(--x-mute)}
+.x-check{list-style:none;margin:32px 0 40px;display:grid;gap:16px}
+.x-check li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5}
+.x-check svg{width:24px;height:24px;padding:4px;border-radius:50%;background:var(--x-tint);color:var(--x-acc);stroke-width:2.6}
+/* steps */
+.x-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}
+.x-step{position:relative;padding:36px 32px 38px;border-radius:var(--r);background:var(--x-card);border:1px solid var(--x-line)}
+.x-step .n{display:block;font-family:var(--fd);font-weight:var(--dw);font-size:76px;line-height:1;color:var(--x-hi);letter-spacing:var(--ls)}
+.x-step h3{font:600 20px/1.25 var(--fb);margin-top:28px}
+.x-step p{margin-top:10px;color:var(--x-mute);font-size:15.5px;line-height:1.6}
+.x-steps.line{gap:40px}
+.x-steps.line .x-step{background:none;border:0;border-radius:0;border-top:1.5px solid var(--x-line2);padding:36px 0 0}
+.x-steps.line .x-step::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--x-acc);box-shadow:0 0 0 6px var(--x-bg)}
+.x-steps.line .x-step .n{font-size:22px;font-family:var(--fb);font-weight:600;letter-spacing:.1em}
+/* accent band */
+.x-band{padding:100px 64px;background:var(--x-acc);color:var(--x-on);position:relative;overflow:hidden}
+.x-band .x-in{display:flex;align-items:center;justify-content:space-between;gap:56px;position:relative}
+.x-band h2{font-family:var(--fd);font-weight:var(--dw);font-size:var(--h2);line-height:var(--lh);letter-spacing:var(--ls);text-transform:var(--tt);max-width:860px}
+.x-band h2 em{color:inherit;opacity:.72}
+.x-band p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.86;max-width:580px}
+.x-band .act{display:flex;flex-direction:column;align-items:flex-end;gap:18px;flex:none}
+.x-band .x-btn{background:var(--x-on);color:var(--x-acc)}
+.x-band .x-tel{display:flex;align-items:center;gap:10px;font:700 24px var(--fb)}
+.x-band::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:1.5px solid currentColor;opacity:.14}
+.x-band::after{content:"";position:absolute;right:-40px;top:-80px;width:360px;height:360px;border-radius:50%;border:1.5px solid currentColor;opacity:.12}
+/* gallery */
+.x-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px}
+.x-gal div{border-radius:var(--r);overflow:hidden}
+.x-gal .w{grid-column:span 2}.x-gal .t{grid-row:span 2}
+/* faq */
+.x-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:96px;align-items:start}
+.x-q{border-bottom:1px solid var(--x-line);padding:28px 0}
+.x-q:first-child{border-top:1px solid var(--x-line)}
+.x-q b{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 19px/1.35 var(--fb)}
+.x-q b i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--x-line2);flex:none;color:var(--x-hi)}
+.x-q b i svg{width:16px;height:16px}
+.x-q p{margin-top:14px;color:var(--x-mute);font-size:16.5px;line-height:1.65;max-width:620px}
+.x-q.is-on b i{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+/* area + map */
+.x-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:96px;align-items:center}
+.x-towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.x-towns span{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--x-line2);font:500 15.5px var(--fb)}
+.x-towns svg{width:16px;height:16px;color:var(--x-hi)}
+.x-map{position:relative;border-radius:var(--r2);overflow:hidden;background:var(--x-card);border:1px solid var(--x-line)}
+.x-map svg{display:block;width:100%;height:auto;stroke:none}
+/* hours */
+.x-hrs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.x-tbl{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r);padding:14px 36px}
+.x-tbl div{display:flex;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--x-line);font-size:17px}
+.x-tbl div:last-child{border:0}
+.x-tbl b{font-weight:600}.x-tbl span{color:var(--x-mute)}.x-tbl span.is-on{color:var(--x-hi);font-weight:600}
+.x-loc{position:relative;border-radius:var(--r);overflow:hidden;min-height:400px;background:var(--x-card);border:1px solid var(--x-line)}
+.x-loc svg.mp{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.x-lc{position:absolute;left:24px;right:24px;bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:var(--r);background:var(--x-bg);border:1px solid var(--x-line);box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.x-lc b{display:block;font:600 17px var(--fb)}.x-lc span{font-size:14.5px;color:var(--x-mute)}
+.x-lc .x-btn{height:48px;padding:0 20px;font-size:15px}
+/* booking / estimate form */
+.x-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}
+.x-fc{background:var(--x-card);border:1px solid var(--x-line);border-radius:var(--r2);padding:42px;box-shadow:0 50px 90px -60px rgba(0,0,0,.6)}
+.x-fc h3{font:600 24px/1.2 var(--fb)}
+.x-fc>p{color:var(--x-mute);font-size:15.5px;margin-top:8px}
+.x-fl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.x-fl label{display:flex;flex-direction:column;gap:8px;font:600 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--x-mute)}
+.x-fl label.w{grid-column:1/-1}
+.x-fl .in{height:56px;border-radius:var(--rf);border:1px solid var(--x-line2);background:var(--x-bg);display:flex;align-items:center;padding:0 18px;font:500 16px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .in.x-mt{color:var(--x-mute)}
+.x-fl .in.sel{justify-content:space-between}
+.x-fl .in.sel::after{content:"";width:8px;height:8px;border-right:2px solid var(--x-mute);border-bottom:2px solid var(--x-mute);transform:rotate(45deg) translateY(-3px)}
+.x-fl .chs{display:flex;flex-wrap:wrap;gap:8px}
+.x-fl .chs span{height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:var(--rf);border:1px solid var(--x-line2);font:600 15px var(--fb);color:var(--x-ink);text-transform:none;letter-spacing:0}
+.x-fl .chs span.is-on{background:var(--x-acc);border-color:var(--x-acc);color:var(--x-on)}
+.x-fc .x-btn{width:100%;margin-top:24px}
+.x-fc small{display:block;text-align:center;margin-top:14px;color:var(--x-mute);font-size:13.5px}
+/* statement */
+.x-st{padding:150px 64px;text-align:center;background:var(--x-bg)}
+.x-st p{font-family:var(--fd);font-weight:var(--dw);font-size:var(--hst);line-height:1.02;letter-spacing:var(--ls);text-transform:var(--tt);max-width:1200px;margin:0 auto;text-wrap:balance}
+.x-st small{display:block;margin:30px auto 0;max-width:620px;font-size:18.5px;line-height:1.6;color:var(--x-mute)}
+/* class schedule */
+.x-sch{border:1px solid var(--x-line);border-radius:var(--r);overflow:hidden;background:var(--x-card)}
+.x-sch table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.x-sch th{font:600 12.5px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--x-mute);text-align:left;padding:20px;border-bottom:1px solid var(--x-line)}
+.x-sch td{padding:16px 20px;border-bottom:1px solid var(--x-line);border-left:1px solid var(--x-line);height:68px}
+.x-sch tr:last-child td{border-bottom:0}
+.x-sch td:first-child{border-left:0;font-weight:600;white-space:nowrap}
+.x-sch em{display:inline-block;font:600 13.5px var(--fb);padding:7px 11px;border-radius:8px;background:var(--x-tint);color:var(--x-hi)}
+.x-sch em.b{background:var(--x-acc);color:var(--x-on)}
+/* footer */
+.x-foot{padding:96px 64px 36px;background:var(--x-fbg);color:var(--x-ink);overflow:hidden}
+.x-fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:56px}
+.x-fn{font-family:var(--fd);font-weight:var(--dw);font-size:42px;line-height:1;letter-spacing:var(--ls);text-transform:var(--tt)}
+.x-fn small{display:block;font:600 11px var(--fb);letter-spacing:.32em;text-transform:uppercase;color:var(--x-mute);margin-top:10px}
+.x-fg p{color:var(--x-mute);margin-top:20px;font-size:15.5px;line-height:1.6;max-width:330px}
+.x-fg b{display:block;font:600 12px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--x-mute);margin-bottom:18px}
+.x-fg a,.x-fg span{display:block;padding:5px 0;font-size:15.5px}
+.x-big{font-family:var(--fd);font-weight:var(--dw);font-size:var(--big,min(17vw,250px));line-height:.8;letter-spacing:var(--ls);text-transform:var(--tt);margin-top:80px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--x-line2);text-align:center}
+.x-foot.dk{--x-ink:#F6F1EC;--x-mute:#FFFFFF9E;--x-line:#FFFFFF1F;--x-line2:#FFFFFF3D}
+.x-fb{display:flex;justify-content:space-between;margin-top:64px;padding-top:24px;border-top:1px solid var(--x-line);font-size:13.5px;color:var(--x-mute)}
+@media(max-width:700px){
+  :root{--vh:844px}
+  .x-top{height:auto;min-height:var(--vh)}
+  .x-top>.page{height:auto;min-height:var(--vh)}
+  .x-sec{padding:84px 20px}.x-sec.tight{padding-block:40px}
+  .x-h2{font-size:var(--h2m)}
+  .x-head,.x-split,.x-faq,.x-area,.x-form,.x-hrs,.x-menu{grid-template-columns:minmax(0,1fr);gap:36px}
+  .x-head{margin-bottom:40px}.x-head .x-lead{margin:0}
+  .x-feat{grid-template-columns:1fr 1fr;gap:28px 16px}.x-feat div,.x-feat div:first-child{padding:0;border:0}
+  .x-row{grid-template-columns:44px minmax(0,1fr);gap:8px 12px;padding:24px 0}.x-row p{grid-column:2}.x-row .ph{display:none}
+  .x-row h3{font-size:var(--h3m)}
+  .x-cards{grid-template-columns:minmax(0,1fr)}
+  .x-split.r .x-ph{order:0}.x-ph{height:400px}.x-chip,.x-split.r .x-chip{left:14px;right:auto;bottom:14px}
+  .x-steps{grid-template-columns:minmax(0,1fr)}.x-steps.line{gap:36px}
+  .x-band{padding:72px 20px}.x-band .x-in{flex-direction:column;align-items:flex-start;gap:32px}.x-band h2{font-size:var(--h2m)}.x-band .act{align-items:flex-start}
+  .x-gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:10px}
+  .x-st{padding:100px 22px}.x-st p{font-size:var(--hstm)}
+  .x-sch{overflow-x:auto}.x-sch table{min-width:760px}
+  .x-fc{padding:24px}.x-fl{grid-template-columns:minmax(0,1fr)}
+  .x-tbl{padding:6px 20px}
+  .x-foot{padding:72px 20px 28px}.x-fg{grid-template-columns:1fr 1fr;gap:36px}.x-fg>div:first-child{grid-column:1/-1}
+  .x-fb{flex-direction:column;gap:8px}
+}
+/*/X*/
+</style></head><body>
+<div class="x-top">
+<nav class="nav"><a class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M12 21V9M12 13c-3 0-6-2-6-6 3 0 6 2 6 6zM12 11c3 0 6-2 6-6-3 0-6 2-6 6z"/></svg></span><span><b>Fernbrook</b><small>LANDSCAPES</small></span></a>
+<div class="links"><a>Design</a><a>Build</a><a>Seasonal care</a><a>Projects</a></div><a class="btn sm fo">Free consult</a>
+<span class="mb"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></span></nav>
+<section class="panel"><img src="photos/fern-hero.jpg" alt="">
+  <div class="side"><small>Spring 2027</small><b>Now booking design consults</b>
+    <ul><li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Garden &amp; planting design</li><li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Patios, walkways &amp; stone</li><li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Lawn &amp; seasonal care</li></ul>
+    <a class="btn fo">Pick a consult time</a></div>
+  <div class="pc"><span class="kick">Design · Build · Care</span>
+    <h1>Outdoor spaces <em>worth coming home to.</em></h1>
+    <p>Gardens, patios and lawns designed around how you actually live, then built and cared for by the same crew.</p>
+    <div class="ctas"><a class="btn cr">Book a free design consult<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn gl">See our projects</a></div>
+  </div>
+</section>
+<div class="row">
+  <div class="it"><img src="photos/fern-2.jpg" alt=""><div><b>Lawn &amp; turf</b><span>New sod, repair, weekly care</span></div></div>
+  <div class="it"><img src="photos/fern-3.jpg" alt=""><div><b>Planting design</b><span>Beds, borders, natives</span></div></div>
+  <div class="it"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg></span><div><b>Patios &amp; stonework</b><span>Pavers, walls, steps</span></div></div>
+</div>
+</div>
+<main class="x" style="--x-bg:#F2EEE5;--x-bg2:#E9E3D5;--x-fbg:#1C3A2B;--x-ink:#1C3A2B;--x-mute:#5E6B60;--x-acc:#1C3A2B;--x-on:#F2EEE5;--x-card:#FBF9F4;--x-line:#DDD6C7;--x-line2:#CBC2AE;--x-tint:#1C3A2B12;--x-hi:#B5683A;--fd:'Cormorant Garamond';--fb:Manrope;--dw:500;--tt:none;--ls:-.015em;--lh:.95;--h2:88px;--h2m:52px;--h3:50px;--h3m:32px;--h3s:38px;--hst:96px;--hstm:50px;--r:22px;--r2:28px;--ri:50%;--br:999px;--rf:12px"><section class="x-st "><p>Design, build and care.<br><em>One team</em> from first sketch to first barbecue.</p><small>Landscape design and construction for homes across Niagara.</small></section><section class="x-sec alt"><div class="x-in"><div class="x-head"><div><span class="x-eye">What we do</span><h2 class="x-h2">Outdoor spaces, <em>start to finish.</em></h2></div><p class="x-lead">We design it, build it and look after it, so it keeps getting better every season.</p></div><div class="x-rows"><div class="x-row"><span class="n">01</span><h3>Garden design</h3><p>A site visit, a plan drawn to scale and a planting list for your light and soil.</p><div class="ph"><img src="photos/fern-3.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div></div><div class="x-row"><span class="n">02</span><h3>Patios &amp; walkways</h3><p>Natural stone, pavers and steps, built on a proper base that lasts.</p><div class="ph"><img src="photos/fern-hero.jpg" alt="" loading="lazy" style="object-position:50% 60%"></div></div><div class="x-row"><span class="n">03</span><h3>Planting &amp; beds</h3><p>Native perennials, trees and shrubs, chosen to thrive here.</p><div class="ph"><img src="photos/fern-2.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div></div><div class="x-row"><span class="n">04</span><h3>Lighting &amp; care</h3><p>Low-voltage lighting, spring clean-ups and seasonal maintenance.</p><div class="ph"><img src="photos/fern-4.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head x-c"><span class="x-eye">Our process</span><h2 class="x-h2">From idea to <em>outdoor room.</em></h2></div><div class="x-steps line" style="--n:4"><div class="x-step"><span class="n">01</span><h3>Consult</h3><p>We walk the yard with you and talk about how you want to use it.</p></div><div class="x-step"><span class="n">02</span><h3>Design</h3><p>A to-scale plan and 3D concept you can walk through.</p></div><div class="x-step"><span class="n">03</span><h3>Build</h3><p>Our own crew builds it, on schedule and cleaned up daily.</p></div><div class="x-step"><span class="n">04</span><h3>Care</h3><p>Seasonal visits keep everything healthy and tidy.</p></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-split r"><div class="x-ph"><div class="im"><img src="photos/fern-4.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="x-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/></svg></i><div><b>Spring 2027</b><span>Consults now open</span></div></div></div><div><span class="x-eye">Now booking</span><h2 class="x-h2">Spring 2027 <em>design consults.</em></h2><p class="x-lead">Our design calendar fills over the winter. Book a consult now and we'll have your plan ready before the ground thaws.</p><ul class="x-check"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Site visit and measurements</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3D concept you can walk through</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A clear, itemized proposal</span></li></ul><a class="x-btn">Book a consult<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-head"><div><span class="x-eye">Our work</span><h2 class="x-h2">Gardens that <em>grow into themselves.</em></h2></div></div><div class="x-gal"><div class="w t"><img src="photos/fern-hero.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class=""><img src="photos/fern-2.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class=""><img src="photos/fern-3.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div><div class="w"><img src="photos/fern-4.jpg" alt="" loading="lazy" style="object-position:50% 60%"></div></div></div></section><section class="x-sec alt"><div class="x-in"><div class="x-faq"><div><span class="x-eye">Questions</span><h2 class="x-h2">Planning <em>a project?</em></h2><p class="x-lead">We're happy to talk it through, even if you're just starting to think about it.</p></div><div><div class="x-q is-on"><b>When should I book for spring?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></i></b><p>As early as you can. Winter is the best time to design, so we can build as soon as the ground allows.</p></div><div class="x-q"><b>Do you do maintenance only?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div><div class="x-q"><b>Can you work with my budget?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div><div class="x-q"><b>Do you use native plants?<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></b></div></div></div></div></section><section class="x-sec "><div class="x-in"><div class="x-form"><div><span class="x-eye">Get started</span><h2 class="x-h2">Book a <em>design consult.</em></h2><p class="x-lead">Tell us a little about your yard and we'll be in touch to set a time to visit.</p></div><div class="x-fc"><h3>Request a consult</h3><p>Takes about a minute.</p><div class="x-fl"><label>Name<span class="in x-mt">Your name</span></label><label>Phone<span class="in x-mt">Mobile number</span></label><label class="w">Project<span class="in sel">New patio and planting</span></label><label class="w">Start<span class="chs"><span class="is-on">Spring 2027</span><span class="">Summer 2027</span><span class="">Not sure yet</span></span></label></div><a class="x-btn">Request my consult<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>We'll reply within one business day.</small></div></div></div></section><footer class="x-foot dk"><div class="x-in"><div class="x-fg"><div><div class="x-fn">Fernbrook<small>Landscapes</small></div><p>Landscape design, build and care across Niagara.</p></div><div><b>Services</b><span>Garden design</span><span>Patios &amp; walkways</span><span>Planting</span><span>Lighting &amp; care</span></div><div><b>Studio</b><span>Our work</span><span>Process</span><span>Careers</span><span>Journal</span></div><div><b>Contact</b><span>Mon to Fri, 8 AM to 5 PM</span><span>Pelham, Ontario</span><span>@fernbrook</span></div></div><div class="x-big" aria-hidden="true">Fernbrook</div><div class="x-fb"><span>© 2026 Fernbrook. Design concept, made-up business.</span><span>Website by Barnett Marketing</span></div></div></footer></main>
+<a class="bm-pill" href="../websites.html" hidden><b>Design concept</b><span>Made-up business · website by Barnett Marketing</span><i>Back</i></a>
+<style>.bm-pill{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:999px;background:rgba(9,13,21,.88);color:#fff;font:500 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bm-pill b{font-weight:600}.bm-pill span{color:#B9C2D3}.bm-pill i{font-style:normal;font-weight:600;padding:7px 14px;border-radius:999px;background:#397BFF}
+@media(max-width:600px){.bm-pill span{display:none}}</style>
+<script>if(window.top===window.self)document.querySelector('.bm-pill').hidden=false;else addEventListener('load',function(){setTimeout(function(){parent.postMessage({bm:'design',h:document.documentElement.scrollHeight},'*')},150)})</script>
+</body></html>
