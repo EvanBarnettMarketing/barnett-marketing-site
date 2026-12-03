@@ -929,16 +929,16 @@ nav.open .mbtn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .hero3.pre .h3sun{opacity:0}
 /* nav sits on the photo until you scroll */
 .navlogoW{display:none;height:24px;width:auto}
-body:has(.hero3) nav:not(.solid):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
-body:has(.hero3) nav:not(.solid):not(.open) #navlogo{display:none}
-body:has(.hero3) nav:not(.solid):not(.open) .navlogoW{display:block}
-body:has(.hero3) nav:not(.solid):not(.open) .links a{color:#E6E2FF}
-body:has(.hero3) nav:not(.solid):not(.open) .links a:hover,body:has(.hero3) nav:not(.solid):not(.open) .links a[aria-current=true]{color:#fff}
-body:has(.hero3) nav:not(.solid):not(.open) .links a::after{background:#fff}
-body:has(.hero3) nav:not(.solid):not(.open) .cta{color:#fff;border-color:#FFFFFF80;background:#FFFFFF14;backdrop-filter:blur(8px)}
-body:has(.hero3) nav:not(.solid):not(.open) .mbtn{background:#FFFFFF1F;border-color:#FFFFFF55;backdrop-filter:blur(8px)}
-body:has(.hero3) nav:not(.solid):not(.open) .mbtn span{background:#fff}
-body:has(.hero3) .progress{display:none}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) #navlogo{display:none}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .navlogoW{display:block}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .links a{color:#E6E2FF}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .links a:hover,body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .links a[aria-current=true]{color:#fff}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .links a::after{background:#fff}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .cta{color:#fff;border-color:#FFFFFF80;background:#FFFFFF14;backdrop-filter:blur(8px)}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .mbtn{background:#FFFFFF1F;border-color:#FFFFFF55;backdrop-filter:blur(8px)}
+body:has(.hero3,.hx.sky) nav:not(.solid):not(.open) .mbtn span{background:#fff}
+body:has(.hero3,.hx.sky) .progress{display:none}
 /* shared video player */
 .vdlg{border:0;padding:0;background:transparent;max-width:none;width:min(420px,92vw);overflow:visible;color:#fff}
 .vdlg::backdrop{background:rgba(12,8,32,.86);backdrop-filter:blur(8px)}
@@ -1529,4 +1529,101 @@ body:has(.hero3) .progress{display:none}
   .bxc.mn{grid-column:auto}
   .hwl::before{display:none}
   .tlt span{height:42px;font-size:14px}
+}
+
+/* =====================================================================
+   Dec 3e: sky hero ("Reach for the clouds."), arrow opening, "Marketing has changed", cohesion pass
+   ===================================================================== */
+/* nav: white lockup over the sky, same size as the dark one */
+.navlogoW{transition:opacity .3s}
+body.intro .navlogoW{opacity:0}
+@media(max-width:600px){.navlogoW{height:20px}}
+@media(max-width:360px){.navlogoW{height:17px}}
+
+/* hero: deep sky above, the cloud photo below, phones rising out of the clouds */
+.hx.sky{--sky-h:max(66vw,640px);--fog:170px;background:linear-gradient(180deg,#0F3BB2 0%,#1A4DC4 22%,#2C66D3 44%,#5A95DC 64%,#6AA8DD 80%);padding-bottom:0;color:#fff}
+.skyb,.skyf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.skyb{z-index:-1}
+.skyb::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(46% 38% at 80% 4%,#ffffff2e,transparent 70%),radial-gradient(60% 34% at 50% 0%,#0A2C9466,transparent 70%)}
+.skyf{z-index:4;-webkit-mask:linear-gradient(transparent calc(100% - var(--fog)),#000 calc(100% - var(--fog) * .3));mask:linear-gradient(transparent calc(100% - var(--fog)),#000 calc(100% - var(--fog) * .3))}
+.skyi{position:absolute;left:0;bottom:0;width:100%;height:var(--sky-h);object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;translate:0 var(--py,0px);scale:1.1;transition:scale 2.8s cubic-bezier(.16,.8,.2,1)}
+.skyb .skyi{-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.hx.go .skyi{scale:1}
+.hx.sky::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;z-index:5;pointer-events:none;background:linear-gradient(#fff0,#fff)}
+.hx.sky .hxin{z-index:2}
+.hx.sky .hxh{color:#fff;filter:drop-shadow(0 6px 26px rgba(6,24,90,.28));font-size:clamp(46px,7.4vw,104px)}
+.hx.sky .hxh .g1{background:linear-gradient(180deg,#fff 35%,#CFE0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx.sky .hxp{text-wrap:pretty;color:#EEF4FF;text-shadow:0 1px 14px rgba(6,24,90,.25)}
+.hx.sky .hxbadge{background:#ffffff1f;border-color:#ffffff55;color:#fff;box-shadow:0 8px 24px -14px rgba(6,24,90,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hx.sky .hxbadge:hover{border-color:#ffffffaa}
+.hx.sky .hxbadge b{color:#fff}
+.hx.sky .hxbadge .ar{background:#ffffff2e;color:#fff}
+.hx.sky .hxb1{background:#fff;color:#0B1220;border-color:#fff;box-shadow:0 18px 36px -18px rgba(6,24,90,.7)}
+.hx.sky .hxb1:hover{background:#F2F6FF}
+.hx.sky .hxb2{background:#ffffff1f;color:#fff;border-color:#ffffff66;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hx.sky .hxb2:hover{background:#ffffff33;border-color:#ffffffaa}
+.hx.sky .hxb2 .hxpc{background:#fff;color:#1A4DC4}
+.hx.sky .hxtr{color:#EEF4FF}
+.hx.sky .hxtr svg{color:#fff}
+.hx.sky .hxst{position:relative;z-index:3}
+.hx.sky .hxcd{border:0;background:none;padding:0;box-shadow:none;border-radius:0}
+.hx.sky .hxsc{background:none;border:0;border-radius:0;overflow:visible;height:calc(clamp(196px,23vw,292px) * 2.0876 + 150px)}
+.hx.sky .hxsc::before{display:none}
+.hx.sky .hxph{filter:drop-shadow(0 40px 50px rgba(8,30,100,.35))}
+.hx.sky .hxtag{background:#ffffffcc;border-color:#fff;color:#3B4A6B;bottom:auto;top:6px;backdrop-filter:blur(8px)}
+
+/* opening: the arrow shoots through the logo */
+.opna{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:none;z-index:2}
+.opna .tr{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.opna .hd{transform-box:fill-box;transform-origin:50% 50%;fill:#fff;stroke:#5B3DF5;stroke-width:2.2;stroke-linejoin:round}
+.opna .rg{transform-box:fill-box;transform-origin:50% 50%;fill:none;stroke:#7B5BFF;stroke-width:2.4;opacity:0}
+
+/* "Marketing has changed. So change with it." */
+.mc{padding:clamp(72px,9vw,132px) max(5vw,16px) clamp(40px,5vw,72px);background:#fff;text-align:center}
+.mch{font:600 clamp(40px,6.4vw,92px)/1.02 'Inter Tight',Inter,sans-serif;letter-spacing:-.05em;color:#0B1220;max-width:1080px;margin:16px auto 0;text-wrap:balance}
+.mch span{display:inline-block;opacity:var(--o,.16);padding-bottom:.06em}
+.mch .b{background:linear-gradient(95deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mch .b:nth-of-type(4){--c1:#2F6BFF;--c2:#3F5DFF}.mch .b:nth-of-type(5){--c1:#3F5DFF;--c2:#5A45FF}.mch .b:nth-of-type(6){--c1:#5A45FF;--c2:#7444FF}.mch .b:nth-of-type(7){--c1:#7444FF;--c2:#9A47FF}
+.mcp{max-width:600px;margin:24px auto 0;color:#556075;font-size:clamp(16.5px,1.5vw,19px);line-height:1.6}
+.mct{list-style:none;padding:0;margin:clamp(30px,4vw,44px) auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1040px}
+.mct li{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:#F7F8FC;border:1px solid #E8EAF2;font-size:15px;line-height:1.3}
+.mct s{color:#8A90A2;text-decoration-color:#C3C7D3}
+.mct svg{width:15px;height:15px;color:#5B3DF5;stroke-width:2.4}
+.mct b{font-weight:600;color:#0B1220}
+
+/* closing: the same sky, as a bookend */
+.skyc{padding:clamp(16px,3vw,40px) max(5vw,16px) clamp(64px,8vw,110px);background:#fff}
+.skycin{position:relative;isolation:isolate;max-width:1240px;margin:0 auto;border-radius:32px;overflow:hidden;min-height:clamp(440px,40vw,540px);display:grid;place-items:center;text-align:center;padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px);background:#6AA8DD}
+.skyci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-2}
+.skycin::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(56% 64% at 50% 52%,#ffffffcc,#ffffff66 55%,transparent 80%)}
+.skyct{max-width:640px}
+.skyct h2{font:600 clamp(38px,5.4vw,72px)/1.02 'Inter Tight',Inter,sans-serif;letter-spacing:-.045em;color:#0B1220;margin:14px 0 0}
+.skyct p{color:#2E3A52;font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.6;max-width:520px;margin:18px auto 0}
+.skyca{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.skyca .hxb2{background:#ffffffd9;border-color:#ffffff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* cohesion: one label style, one heading weight, one section header */
+.fgrid b{font:600 12px Inter,sans-serif;letter-spacing:.16em}
+.chipeye,.etag,.vtag,.wtag,.trio-tag,.hxtag,.sm,.opnw,.cft{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.14em}
+.eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.16em;color:#3B2F7A}
+.dark .eyebrow{color:#CFC6FF}
+h2{font-weight:600;letter-spacing:-.04em}
+.whead h2{font:600 clamp(32px,4vw,52px)/1.06 'Inter Tight',Inter,sans-serif;letter-spacing:-.035em;color:#0B1220}
+.whead p{font-size:17.5px;color:#556075}
+.xpl{background:#fff;padding-top:clamp(24px,4vw,56px)}
+@media(max-width:900px){.fgrid>div:first-child{grid-column:1/-1}}
+/* every page ends on the same sky bookend as the home page */
+.closing .wrap{position:relative;isolation:isolate;overflow:hidden;background:#6AA8DD url(img/sky.jpg) 50% 78%/cover}
+.closing .wrap::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(56% 64% at 50% 52%,#ffffffcc,#ffffff66 55%,transparent 80%)}
+.closing h2{color:#0B1220}.closing .eyebrow{color:#3B2F7A}.closing .lead{color:#2E3A52}
+.closing .tour{background:#0B1220;color:#fff}.closing .tour .circ{background:#fff;color:#0B1220}
+.closing .btn.g{color:#0B1220;border-color:#fff;background:#ffffffd9}
+.build{background:linear-gradient(#F8F7FF,#fff)}
+
+@media(max-width:760px){
+  .hx.sky{--sky-h:max(150vw,620px);--fog:120px}
+  .hx.sky .hxsc{height:calc(min(54vw,232px) * 2.0876 + 120px)}
+  .hx.sky .hxacts{flex-direction:row;flex-wrap:wrap;max-width:none}
+  .mct li{font-size:14px;padding:10px 14px}
+  .skycin{border-radius:24px;min-height:0}
 }
