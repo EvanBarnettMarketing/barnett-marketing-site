@@ -612,47 +612,15 @@ if (!reduce && $('sky')){
 /* ---------- page ready: hero entrance, alert toast loop ---------- */
 function ready(){ document.body.classList.add('ready'); lit = 1; }
 
-/* ---------- logo intro: plays full screen, shines, then lands in the nav ---------- */
-const splash = $('splash'), svid = $('introVid'), sland = $('sland'), navlogo = $('navlogo');
-let landing = false, flown = false;
-function land(){
-  if (landing) return; landing = true;
-  splash.classList.add('lit');
-  setTimeout(flyHome, 250);
+/* ---------- logo intro: "magnetic assembly" (purple particles snap into the logo, light sweep, then it lands in the nav) ---------- */
+const splash = $('splash'), navlogo = $('navlogo');
+function runIntro(){
+  splash.hidden = false; document.body.classList.add('intro');
+  const bail = () => { splash.hidden = true; document.body.classList.remove('intro'); ready(); };
+  import('./js/magnet.js').then(m => m.playMagnet({overlay: splash, target: () => navlogo, onReveal: ready, onDone: () => document.body.classList.remove('intro')}), bail);
 }
-function flyHome(){
-  if (flown) return; flown = true;
-  const a = sland.getBoundingClientRect(), b = navlogo.getBoundingClientRect();
-  splash.classList.add('out'); ready();
-  if (reduce){ // Reduce Motion: no fly-across, just a short fade into the page
-    const fd = splash.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease', fill: 'forwards'});
-    fd.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; fd.cancel(); };
-    return;
-  }
-  const move = [{transform:'none'}, {transform:'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')'}], timing = {duration:700, easing:'cubic-bezier(.65,0,.25,1)', fill:'forwards'};
-  const an = sland.animate(move, timing), dk = $('slandD');
-  // the page is light now: crossfade the white-text logo into the dark-text one while it flies to the nav
-  sland.animate([{opacity:1}, {opacity:1, offset:.35}, {opacity:0}], {duration:700, fill:'forwards'});
-  const an2 = dk ? dk.animate(move, timing) : null;
-  if (dk) dk.animate([{opacity:0}, {opacity:0, offset:.35}, {opacity:1}], {duration:700, fill:'forwards'});
-  an.onfinish = () => { document.body.classList.remove('intro'); splash.hidden = true; document.getAnimations().forEach(x => { if (x.effect && (x.effect.target === sland || x.effect.target === dk)) x.cancel(); }); };
-}
-function runIntro(replaying){
-  landing = false; flown = false;
-  splash.classList.remove('lit', 'out', 'boot'); splash.hidden = false;
-  document.body.classList.add('intro');
-  // the intro is an animated image (plays everywhere, even where phones block video autoplay)
-  const me = ++introRun, ANIM = 2250;
-  const begin = at => setTimeout(() => { if (me === introRun && !landing) land(); }, Math.max(0, ANIM - (performance.now() - at)));
-  const waitLoad = () => { svid.onload = () => begin(performance.now()); svid.onerror = () => { if (me === introRun) land(); }; };
-  if (replaying){ waitLoad(); svid.src = 'logo-intro.webp?r=' + Date.now(); }
-  else if (window.__introAt) begin(window.__introAt);
-  else { waitLoad(); if (!svid.getAttribute('src')) svid.src = 'logo-intro.webp'; }
-  setTimeout(() => { if (me === introRun && !landing) land(); }, 7000);
-}
-let introRun = 0;
-$('replayIntro').onclick = () => { scrollTo(0, 0); runIntro(true); };
-// the home page opens with its own 3D hero animation instead of the full-screen logo intro
+$('replayIntro').onclick = () => { scrollTo(0, 0); runIntro(); };
+// the home page runs the same intro from js/hx.js (its overlay is #opn)
 if (!splash){ ready(); $('replayIntro').onclick = () => { scrollTo(0, 0); document.dispatchEvent(new CustomEvent('bm:replay')); }; }
 else if (document.documentElement.classList.contains('skip-intro')){ splash.hidden = true; document.body.classList.remove('intro'); ready(); }
 else runIntro();

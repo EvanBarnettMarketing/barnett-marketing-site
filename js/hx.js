@@ -1,96 +1,24 @@
-// Home hero: 3D logo opening that lands in the nav, word-by-word headline, and a stage of three
+// Home hero: magnetic particle logo opening that lands in the nav, word-by-word headline, and a stage of three
 // iPhone 17 Pros (website form, Instagram chat, owner's lock screen) that plays a sample inquiry.
 // Animations play for every visitor (Evan's call, Dec 3).
 import { buildAll } from './ip17.js';
-import { LOGO } from './logo-path.js';
-import { FILL } from './logo-fill.js';
+import { playMagnet } from './magnet.js';
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 buildAll();
 
-const hero = $('top'), opn = $('opn'), box = $('opnbox'), canvas = $('opngl'), navlogo = $('navlogo');
+const hero = $('top'), opn = $('opn'), navlogo = $('navlogo');
 
-/* ---------- opening: the logo spins in solid (no arrow yet), the arrow shoots through and carves its own gap, then it flies into the nav ---------- */
-// The SVG overlay uses the same view box as the flat 3D logo in the opening box, so the arrow lines up with the mark.
-const VB = '-40.65 -31.15 361.3 255.3';
-const ARROW = 'M-170 211.4 L0 120.7 L59.3 84 L146.7 146.3 L235.7 61';   // through the zig-zag gap, ending at the arrow tip
-const TRAIL = [[.5, 22, '.12', 'url(#oaG)', 'url(#oaB)'], [.34, 9, '.55', 'url(#oaG)', ''], [.16, 6, '1', 'url(#oaG)', ''], [.05, 3, '1', '#fff', '']];
+/* ---------- opening: "magnetic assembly" — purple particles snap into the logo, a light sweep, then it lands in the nav ---------- */
 if (hero && opn){
-  const d = LOGO.map(f => { let s = 'M' + f[0] + ' ' + f[1]; for (let i = 2; i < f.length; i += 2) s += 'L' + f[i] + ' ' + f[i + 1]; return s + 'Z'; }).join('');
-  const fd = f => { let s = 'M' + f[0] + ' ' + f[1]; for (let i = 2; i < f.length; i += 2) s += 'L' + f[i] + ' ' + f[i + 1]; return s + 'Z'; };
-  $('opnv').innerHTML = `<svg viewBox="${VB}" aria-hidden="true"><defs><linearGradient id="opg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="98"><stop offset="0" stop-color="#2F55FF"/><stop offset=".5" stop-color="#6A3DFF"/><stop offset="1" stop-color="#B04BFF"/></linearGradient></defs><g fill="url(#opg)"><path d="${d}"/>${FILL.map(f => `<path class="fs" data-t="${f.t}" d="${fd(f.p)}"/>`).join('')}</g></svg>`;
-  const fs = [...$('opnv').querySelectorAll('.fs')];
-  box.insertAdjacentHTML('beforeend', `<svg class="opna" id="opna" viewBox="${VB}" aria-hidden="true"><defs>
-    <linearGradient id="oaG" gradientUnits="userSpaceOnUse" x1="-170" y1="0" x2="236" y2="0"><stop offset="0" stop-color="#7FB2FF"/><stop offset=".45" stop-color="#397BFF"/><stop offset="1" stop-color="#8A4DFF"/></linearGradient>
-    <filter id="oaB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    ${TRAIL.map(t => `<path class="tr" d="${ARROW}" pathLength="1" stroke="${t[3]}" stroke-width="${t[1]}" opacity="${t[2]}"${t[4] ? ` filter="${t[4]}"` : ''} stroke-dasharray="0 3"/>`).join('')}
-    <circle class="rg" cx="235.7" cy="61" r="8" vector-effect="non-scaling-stroke"/>
-    <g class="hdg"><path class="hd" d="M-11 -9 L9 0 L-11 9 L-6 0 Z" opacity="0"/></g></svg>`);
-  const oa = $('opna'), trs = [...oa.querySelectorAll('.tr')], hd = oa.querySelector('.hd'), hdg = oa.querySelector('.hdg'), rg = oa.querySelector('.rg'), guide = trs[0], gl0 = guide.getTotalLength();
-  const ease = t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
-  function arrowAt(p){   // p: 0..1 position of the arrow head along the path
-    trs.forEach((el, i) => { const len = TRAIL[i][0], vis = Math.min(len, p); el.setAttribute('stroke-dasharray', `${vis} 3`); el.setAttribute('stroke-dashoffset', String(vis - p)); });
-    const L = Math.max(.001, p) * gl0, q = guide.getPointAtLength(L), r = guide.getPointAtLength(Math.max(0, L - 2));
-    hdg.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI})`);
-    carve(p);
-  }
-  // the arrow cuts its own gap: fill slices behind the head disappear (3D logo and vector stand-in)
-  function carve(p){ if (gl) gl.carve(p); fs.forEach(el => { el.style.visibility = +el.dataset.t > p ? '' : 'hidden'; }); }
-  function shoot(ms){
-    return new Promise(res => {
-      const t0 = performance.now(); hd.setAttribute('opacity', '1'); oa.style.visibility = 'visible';
-      const tick = now => { const k = Math.min(1, (now - t0) / ms); arrowAt(ease(k)); if (k < 1) requestAnimationFrame(tick); else res(); };
-      requestAnimationFrame(tick);
-    });
-  }
-  function resetArrow(){ carve(-1); oa.getAnimations({subtree: true}).forEach(a => a.cancel()); trs.forEach(el => el.setAttribute('stroke-dasharray', '0 3')); hd.setAttribute('opacity', '0'); oa.style.visibility = 'hidden'; }
-  let gl = null, run = 0;
-  const glReady = (async () => {
-    try {
-      const {createLogo3D} = await import('./logo3d.js');
-      gl = createLogo3D(canvas, {fill: .8, carve: true, maxDpr: Math.min(window.devicePixelRatio || 1, 3)});
-      gl.renderAt(0); box.classList.add('gl');
-    } catch (e){ gl = null; box.classList.remove('gl'); }
-  })();
   // the nav logo that is showing: white over the sky, dark once the nav turns solid
   const navTarget = () => [document.querySelector('.navlogoW'), navlogo].find(e => e && e.getBoundingClientRect().height > 0) || navlogo;
-
-  async function play(){
-    const me = ++run, gone = () => me !== run;
-    document.body.classList.add('intro');
-    opn.style.animation = 'none'; opn.classList.remove('out', 'gone');
-    box.getAnimations().forEach(a => a.cancel()); canvas.getAnimations().forEach(a => a.cancel()); $('opnv').getAnimations().forEach(a => a.cancel());
-    resetArrow(); box.style.opacity = '';
-    hero.classList.remove('go'); void hero.offsetWidth;
-    await Promise.race([glReady, sleep(900)]); if (gone()) return;
-    if (gl){ gl.intro(1300); gl.start(); }
-    await sleep(1000); if (gone()) return;
-    if (gl) gl.settle(450);                      // face-on so the arrow lines up with the gap
-    await sleep(300); if (gone()) return;
-    await shoot(720); if (gone()) return;
-    // the arrow lands: flash ring at the tip, the mark kicks forward, the trail burns off
-    rg.animate([{opacity: 1, transform: 'scale(.7)'}, {opacity: 0, transform: 'scale(4.4)'}], {duration: 640, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards'});
-    hd.animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.9)'}], {duration: 380, easing: 'ease-out', fill: 'forwards'});
-    trs.forEach(el => el.animate([{opacity: el.getAttribute('opacity')}, {opacity: 0}], {duration: 520, easing: 'ease-out', fill: 'forwards'}));
-    [canvas, $('opnv')].forEach(el => el.animate([{transform: 'scale(1)'}, {transform: 'scale(1.05)', offset: .35}, {transform: 'scale(1)'}], {duration: 460, easing: 'cubic-bezier(.3,.7,.3,1)'}));
-    await sleep(300); if (gone()) return;
-    // fly into the nav: the mark is the left 272 of the lockup's 1450 x 192 pixels (same layout in both lockups)
-    const tgt = navTarget();
-    const a = box.getBoundingClientRect(), b = tgt.getBoundingClientRect();
-    const markW = b.height * 272 / 192, mx = b.left + b.height * 136 / 192, my = b.top + b.height / 2;
-    const s = markW / (a.width * .775), dx = mx - (a.left + a.width / 2), dy = my - (a.top + a.height / 2);
-    if (gl) gl.settle(500);
-    opn.classList.add('out'); hero.classList.add('go');
-    const fly = box.animate([{transform: 'none'}, {transform: `translate(${dx}px,${dy}px) scale(${s})`}], {duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards'});
-    try { await fly.finished; } catch (e){ return; }
-    if (gone()) return;
-    document.body.classList.remove('intro');
-    box.animate([{opacity: 1}, {opacity: 0}], {duration: 260, fill: 'forwards'});
-    await sleep(280); if (gone()) return;
-    opn.classList.add('gone'); if (gl) gl.stop();
-  }
+  const play = () => {
+    document.body.classList.add('intro'); hero.classList.remove('go'); void hero.offsetWidth;
+    playMagnet({overlay: opn, target: navTarget, onReveal: () => hero.classList.add('go'), onDone: () => document.body.classList.remove('intro')});
+  };
   document.addEventListener('bm:replay', () => { scrollTo({top: 0, behavior: 'instant'}); play(); });
   play();
 }

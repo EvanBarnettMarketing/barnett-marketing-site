@@ -110,3 +110,9 @@ if (bxg){
 }
 const hwl = document.getElementById('hwl');
 if (hwl) io(hwl, on => { if (on) hwl.classList.add('in'); }, .2);
+// the three small step screens replay every few seconds while the section is on screen
+if (hwl){
+  let on = false, t = 0;
+  const replay = () => { hwl.classList.remove('play'); void hwl.offsetWidth; hwl.classList.add('play'); };
+  io(hwl, v => { on = v; if (v && !t){ replay(); t = setInterval(() => { if (on && !document.hidden) replay(); }, 7000); } }, .2);
+}
